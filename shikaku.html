@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikaku Puzzle</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f2f8;
+    color: #1a1d2e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+  }
+  h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; }
+  .subtitle { color: #6b7280; font-size: 0.95rem; margin-bottom: 24px; }
+  .screen { width: 100%; max-width: 520px; }
+
+  /* HOME */
+  #home-screen { display: flex; flex-direction: column; align-items: center; }
+  .hero { text-align: center; margin-bottom: 32px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: #e8eaf8; color: #4f5fc4; border-radius: 999px; padding: 4px 14px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+  .desc { color: #6b7280; max-width: 360px; line-height: 1.6; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; margin-bottom: 32px; }
+  .card {
+    background: white; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 14px;
+    cursor: pointer; transition: all 0.2s; text-align: left; position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 2px; }
+  .card p { font-size: 0.8rem; color: #6b7280; }
+  .easy .card-icon { background: linear-gradient(135deg,#34d399,#14b8a6); }
+  .medium .card-icon { background: linear-gradient(135deg,#60a5fa,#6366f1); }
+  .hard .card-icon { background: linear-gradient(135deg,#a78bfa,#ec4899); }
+  .rules { text-align: center; }
+  .rules h2 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+  .rules p { font-size: 0.85rem; color: #6b7280; line-height: 1.8; }
+
+  /* PLAY */
+  #play-screen { display: none; flex-direction: column; align-items: center; }
+  .play-header { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 520px; margin-bottom: 20px; }
+  .btn-ghost { background: none; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; color: #374151; }
+  .btn-ghost:hover { background: #f3f4f6; }
+  .play-title { text-align: center; }
+  .play-title h2 { font-size: 1.4rem; font-weight: 700; }
+  .play-title span { font-size: 0.8rem; color: #6b7280; }
+  .spacer { width: 80px; }
+
+  #solved-banner {
+    display: none; align-items: center; gap: 10px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px;
+    padding: 10px 20px; margin-bottom: 16px; color: #065f46; font-weight: 600;
+  }
+  #solved-banner.show { display: flex; }
+
+  canvas {
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .hint { font-size: 0.78rem; color: #9ca3af; margin-top: 8px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+  .btn { border: none; border-radius: 8px; padding: 8px 18px; cursor: pointer; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.15s; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-outline { background: white; border: 1px solid #e5e7eb; color: #374151; }
+  .btn-outline:hover:not(:disabled) { background: #f3f4f6; }
+  .btn-primary { background: #4f5fc4; color: white; }
+  .btn-primary:hover:not(:disabled) { background: #3d4da8; }
+  .btn-secondary { background: #e5e7eb; color: #374151; }
+  .btn-secondary:hover:not(:disabled) { background: #d1d5db; }
+
+  .stats { margin-top: 16px; font-size: 0.85rem; color: #6b7280; display: flex; gap: 20px; }
+  .stats strong { color: #1a1d2e; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #1a1d2e; color: white; padding: 10px 20px; border-radius: 10px;
+    font-size: 0.9rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.error { background: #dc2626; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 480px) {
+    .cards { grid-template-columns: 1fr; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+<style type="text/css">
+img:not([data-ia-status="ignore:small"])
+{
+-webkit-filter: blur(50px);
+filter: blur(50px);
+opacity: 0.5;
+}
+</style><style>.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #0000ff;
+  --rdp-background-color: #e7edff;
+  --rdp-accent-color-dark: #3003e1;
+  --rdp-background-color-dark: #180270;
+  --rdp-outline: 2px solid var(--rdp-accent-color); /* Outline border for focused elements */
+  --rdp-outline-selected: 2px solid rgba(0, 0, 0, 0.75); /* Outline border for focused _and_ selected elements */
+
+  margin: 1em;
+}
+
+/* Hide elements for devices that are not screen readers */
+.rdp-vhidden {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute !important;
+  top: 0;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  border: 0 !important;
+}
+
+/* Buttons */
+.rdp-button_reset {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  cursor: default;
+  color: inherit;
+  outline: none;
+  background: none;
+  font: inherit;
+
+  -moz-appearance: none;
+  -webkit-appearance: none;
+}
+
+.rdp-button {
+  border: 2px solid transparent;
+}
+
+.rdp-button[disabled] {
+  opacity: 0.25;
+}
+
+.rdp-button:not([disabled]) {
+  cursor: pointer;
+}
+
+.rdp-button:focus:not([disabled]),
+.rdp-button:active:not([disabled]) {
+  color: inherit;
+  border: var(--rdp-outline);
+  background-color: var(--rdp-background-color);
+}
+
+.rdp-button:hover:not([disabled]) {
+  background-color: var(--rdp-background-color);
+}
+
+.rdp-months {
+  display: flex;
+}
+
+.rdp-month {
+  margin: 0 1em;
+}
+
+.rdp-month:first-child {
+  margin-left: 0;
+}
+
+.rdp-month:last-child {
+  margin-right: 0;
+}
+
+.rdp-table {
+  margin: 0;
+  max-width: calc(var(--rdp-cell-size) * 7);
+  border-collapse: collapse;
+}
+
+.rdp-with_weeknumber .rdp-table {
+  max-width: calc(var(--rdp-cell-size) * 8);
+  border-collapse: collapse;
+}
+
+.rdp-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  text-align: left;
+}
+
+.rdp-multiple_months .rdp-caption {
+  position: relative;
+  display: block;
+  text-align: center;
+}
+
+.rdp-caption_dropdowns {
+  position: relative;
+  display: inline-flex;
+}
+
+.rdp-caption_label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0.25em;
+  white-space: nowrap;
+  color: currentColor;
+  border: 0;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 140%;
+  font-weight: bold;
+}
+
+.rdp-nav {
+  white-space: nowrap;
+}
+
+.rdp-multiple_months .rdp-caption_start .rdp-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.rdp-multiple_months .rdp-caption_end .rdp-nav {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.rdp-nav_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rdp-cell-size);
+  height: var(--rdp-cell-size);
+  padding: 0.25em;
+  border-radius: 100%;
+}
+
+/* ---------- */
+/* Dropdowns  */
+/* ---------- */
+
+.rdp-dropdown_year,
+.rdp-dropdown_month {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rdp-dropdown {
+  appearance: none;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
+  opacity: 0;
+  border: none;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.rdp-dropdown[disabled] {
+  opacity: unset;
+  color: unset;
+}
+
+.rdp-dropdown:focus:not([disabled]) + .rdp-caption_label,
+.rdp-dropdown:active:not([disabled]) + .rdp-caption_label {
+  border: var(--rdp-outline);
+  border-radius: 6px;
+  background-color: var(--rdp-background-color);
+}
+
+.rdp-dropdown_icon {
+  margin: 0 0 0 5px;
+}
+
+.rdp-head {
+  border: 0;
+}
+
+.rdp-head_row,
+.rdp-row {
+  height: 100%;
+}
+
+.rdp-head_cell {
+  vertical-align: middle;
+  text-transform: uppercase;
+  font-size: 0.75em;
+  font-weight: 700;
+  text-align: center;
+  height: 100%;
+  height: var(--rdp-cell-size);
+  padding: 0;
+}
+
+.rdp-tbody {
+  border: 0;
+}
+
+.rdp-tfoot {
+  margin: 0.5em;
+}
+
+.rdp-cell {
+  width: var(--rdp-cell-size);
+  height: 100%;
+  height: var(--rdp-cell-size);
+  padding: 0;
+  text-align: center;
+}
+
+.rdp-weeknumber {
+  font-size: 0.75em;
+}
+
+.rdp-weeknumber,
+.rdp-day {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--rdp-cell-size);
+  max-width: var(--rdp-cell-size);
+  height: var(--rdp-cell-size);
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 100%;
+}
+
+.rdp-day_today:not(.rdp-day_outside) {
+  font-weight: bold;
+}
+
+.rdp-day_selected:not([disabled]),
+.rdp-day_selected:focus:not([disabled]),
+.rdp-day_selected:active:not([disabled]),
+.rdp-day_selected:hover:not([disabled]) {
+  color: white;
+  background-color: var(--rdp-accent-color);
+}
+
+.rdp-day_selected:focus:not([disabled]) {
+  border: var(--rdp-outline-selected);
+}
+
+.rdp:not([dir='rtl']) .rdp-day_range_start:not(.rdp-day_range_end) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.rdp:not([dir='rtl']) .rdp-day_range_end:not(.rdp-day_range_start) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.rdp[dir='rtl'] .rdp-day_range_start:not(.rdp-day_range_end) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.rdp[dir='rtl'] .rdp-day_range_end:not(.rdp-day_range_start) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.rdp-day_range_end.rdp-day_range_start {
+  border-radius: 100%;
+}
+
+.rdp-day_range_middle {
+  border-radius: 0;
+}
+</style></head>
+<body>
+
+<!-- HOME -->
+<div id="home-screen" class="screen">
+  <div class="hero">
+    <div class="badge">🔲 Puzzle Game</div>
+    <h1>Shikaku</h1>
+    <p class="desc">Divide the grid into rectangles so each rectangle contains exactly one number equal to its area.</p>
+  </div>
+  <div class="cards">
+    <div class="card easy" onclick="startGame(6,6,'Easy')">
+      <div class="card-icon">🟩</div>
+      <h3>Easy</h3><p>6 × 6 grid</p>
+    </div>
+    <div class="card medium" onclick="startGame(8,8,'Medium')">
+      <div class="card-icon">🟦</div>
+      <h3>Medium</h3><p>8 × 8 grid</p>
+    </div>
+    <div class="card hard" onclick="startGame(10,10,'Hard')">
+      <div class="card-icon">🟪</div>
+      <h3>Hard</h3><p>10 × 10 grid</p>
+    </div>
+  </div>
+  <div style="margin-bottom:24px;">
+    <button class="btn btn-outline" onclick="downloadFile()" style="border-radius:999px;padding:8px 22px;font-size:0.85rem;display:inline-flex;align-items:center;gap:8px;">⬇ Download to play offline</button>
+  </div>
+  <div class="rules">
+    <h2>How to Play</h2>
+    <p>
+      1. Click and drag to draw a rectangle on the grid.<br>
+      2. Each rectangle must contain exactly one number.<br>
+      3. That number must equal the area of the rectangle.<br>
+      4. All cells must be covered with no overlaps.
+    </p>
+  </div>
+</div>
+
+<!-- PLAY -->
+<div id="play-screen" class="screen" style="display:none; flex-direction:column; align-items:center;">
+  <div class="play-header">
+    <button class="btn-ghost" onclick="goHome()">← Back</button>
+    <div class="play-title">
+      <h2>Shikaku</h2>
+      <span id="play-info">Easy • 6×6</span>
+    </div>
+    <div class="spacer"></div>
+  </div>
+  <div id="solved-banner">🎉 Puzzle Solved!</div>
+  <canvas id="grid-canvas"></canvas>
+  <p class="hint">Drag to draw • Right-click to erase rectangle</p>
+  <div class="controls">
+    <button class="btn btn-outline" id="btn-undo" onclick="undo()">↩ Undo</button>
+    <button class="btn btn-outline" id="btn-reset" onclick="reset()">↺ Reset</button>
+    <button class="btn btn-primary" id="btn-check" onclick="check()">✓ Check</button>
+    <button class="btn btn-secondary" onclick="newPuzzle()">✦ New Puzzle</button>
+  </div>
+  <div class="stats">
+    <span>Rectangles: <strong id="stat-rects">0</strong></span>
+    <span>Clues: <strong id="stat-clues">0</strong></span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- PUZZLE GENERATOR ----
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function generatePartition(rows, cols) {
+  const grid = Array.from({ length: rows }, () => Array(cols).fill(-1));
+  let rectId = 0;
+  const rectangles = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (grid[r][c] !== -1) continue;
+      const maxH = Math.min(rows - r, 4);
+      const maxW = Math.min(cols - c, 4);
+      const options = [];
+      for (let h = 1; h <= maxH; h++) {
+        for (let w = 1; w <= maxW; w++) {
+          let free = true;
+          for (let dr = 0; dr < h && free; dr++)
+            for (let dc = 0; dc < w && free; dc++)
+              if (grid[r+dr][c+dc] !== -1) free = false;
+          if (free) options.push({ h, w });
+        }
+      }
+      if (!options.length) continue;
+      const weighted = shuffleArray(options).sort((a, b) => b.h*b.w - a.h*a.w);
+      const pick = Math.random() < 0.6 ? weighted[0] : weighted[Math.floor(Math.random()*weighted.length)];
+      for (let dr = 0; dr < pick.h; dr++)
+        for (let dc = 0; dc < pick.w; dc++)
+          grid[r+dr][c+dc] = rectId;
+      rectangles.push({ id: rectId, r, c, h: pick.h, w: pick.w, area: pick.h * pick.w });
+      rectId++;
+    }
+  }
+  return { grid, rectangles };
+}
+
+function generatePuzzle(rows, cols) {
+  const { rectangles } = generatePartition(rows, cols);
+  const clues = {};
+  rectangles.forEach(rect => {
+    const dr = Math.floor(Math.random() * rect.h);
+    const dc = Math.floor(Math.random() * rect.w);
+    clues[`${rect.r+dr},${rect.c+dc}`] = rect.area;
+  });
+  return { rows, cols, clues };
+}
+
+function checkSolution(puzzle, userRects) {
+  const { rows, cols, clues } = puzzle;
+  const coverage = Array.from({ length: rows }, () => Array(cols).fill(-1));
+  for (let i = 0; i < userRects.length; i++) {
+    const { r1, c1, r2, c2 } = userRects[i];
+    for (let r = r1; r <= r2; r++) {
+      for (let c = c1; c <= c2; c++) {
+        if (r < 0 || r >= rows || c < 0 || c >= cols) return false;
+        if (coverage[r][c] !== -1) return false;
+        coverage[r][c] = i;
+      }
+    }
+  }
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++)
+      if (coverage[r][c] === -1) return false;
+  for (let i = 0; i < userRects.length; i++) {
+    const { r1, c1, r2, c2 } = userRects[i];
+    const area = (r2-r1+1)*(c2-c1+1);
+    let clueCount = 0, clueValue = 0;
+    for (let r = r1; r <= r2; r++)
+      for (let c = c1; c <= c2; c++) {
+        const k = `${r},${c}`;
+        if (clues[k] !== undefined) { clueCount++; clueValue = clues[k]; }
+      }
+    if (clueCount !== 1 || clueValue !== area) return false;
+  }
+  return true;
+}
+
+// ---- COLORS ----
+const COLORS = [
+  ['rgba(147,197,253,0.65)','#3b82f6'],
+  ['rgba(110,231,183,0.65)','#10b981'],
+  ['rgba(253,211,77,0.65)','#f59e0b'],
+  ['rgba(252,165,165,0.65)','#ef4444'],
+  ['rgba(196,181,253,0.65)','#8b5cf6'],
+  ['rgba(103,232,249,0.65)','#06b6d4'],
+  ['rgba(253,186,116,0.65)','#f97316'],
+  ['rgba(249,168,212,0.65)','#ec4899'],
+  ['rgba(153,246,228,0.65)','#14b8a6'],
+  ['rgba(165,180,252,0.65)','#6366f1'],
+  ['rgba(187,247,208,0.65)','#22c55e'],
+  ['rgba(240,171,252,0.65)','#d946ef'],
+];
+
+// ---- STATE ----
+let puzzle = null;
+let userRects = [];
+let moveHistory = [];
+let solved = false;
+let dragStart = null, dragEnd = null;
+let cellSize = 48;
+
+const canvas = document.getElementById('grid-canvas');
+const ctx = canvas.getContext('2d');
+
+// ---- RENDER ----
+function draw() {
+  if (!puzzle) return;
+  const { rows, cols, clues } = puzzle;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Background
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, canvas.width, canvas.height, 10);
+  ctx.fill();
+
+  // User rects
+  userRects.forEach((rect) => {
+    const [fill, stroke] = COLORS[rect.color % COLORS.length];
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    const x = rect.c1 * cellSize + 2, y = rect.r1 * cellSize + 2;
+    const w = (rect.c2 - rect.c1 + 1) * cellSize - 4, h = (rect.r2 - rect.r1 + 1) * cellSize - 4;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 4);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // Preview
+  if (dragStart && dragEnd) {
+    const r1 = Math.min(dragStart.r, dragEnd.r), c1 = Math.min(dragStart.c, dragEnd.c);
+    const r2 = Math.max(dragStart.r, dragEnd.r), c2 = Math.max(dragStart.c, dragEnd.c);
+    ctx.fillStyle = 'rgba(79,95,196,0.18)';
+    ctx.strokeStyle = 'rgba(79,95,196,0.6)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(c1*cellSize+1, r1*cellSize+1, (c2-c1+1)*cellSize-2, (r2-r1+1)*cellSize-2, 4);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= rows; i++) {
+    ctx.beginPath(); ctx.moveTo(0, i*cellSize); ctx.lineTo(cols*cellSize, i*cellSize); ctx.stroke();
+  }
+  for (let i = 0; i <= cols; i++) {
+    ctx.beginPath(); ctx.moveTo(i*cellSize, 0); ctx.lineTo(i*cellSize, rows*cellSize); ctx.stroke();
+  }
+
+  // Clues
+  const fontSize = Math.max(12, cellSize * 0.42);
+  ctx.font = `bold ${fontSize}px 'Segoe UI', system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  Object.entries(clues).forEach(([key, val]) => {
+    const [r, c] = key.split(',').map(Number);
+    ctx.fillStyle = 'rgba(0,0,0,0.85)';
+    ctx.fillText(val, c*cellSize + cellSize/2, r*cellSize + cellSize/2);
+  });
+
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('stat-rects').textContent = userRects.length;
+  document.getElementById('stat-clues').textContent = puzzle ? Object.keys(puzzle.clues).length : 0;
+  document.getElementById('btn-undo').disabled = moveHistory.length === 0 || solved;
+  document.getElementById('btn-reset').disabled = solved;
+  document.getElementById('btn-check').disabled = solved;
+}
+
+// ---- CANVAS EVENTS ----
+function getCell(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const c = Math.floor((clientX - rect.left) / cellSize);
+  const r = Math.floor((clientY - rect.top) / cellSize);
+  if (r < 0 || r >= puzzle.rows || c < 0 || c >= puzzle.cols) return null;
+  return { r, c };
+}
+
+// Left-click drag to draw
+canvas.addEventListener('mousedown', e => {
+  if (solved || e.button !== 0) return;
+  e.preventDefault();
+  const cell = getCell(e.clientX, e.clientY);
+  if (cell) { dragStart = cell; dragEnd = cell; draw(); }
+});
+canvas.addEventListener('mousemove', e => {
+  if (!dragStart || solved) return;
+  const cell = getCell(e.clientX, e.clientY);
+  if (cell) { dragEnd = cell; draw(); }
+});
+canvas.addEventListener('mouseup', e => {
+  if (e.button !== 0) return;
+  if (!dragStart || !dragEnd || solved) { dragStart = dragEnd = null; return; }
+  commitRect();
+});
+canvas.addEventListener('mouseleave', () => {
+  if (dragStart) commitRect();
+});
+
+// Right-click to erase the whole rectangle under cursor
+canvas.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  if (solved) return;
+  const cell = getCell(e.clientX, e.clientY);
+  if (!cell) return;
+  // Find and remove the rectangle that contains this cell
+  const newRects = userRects.filter(rect =>
+    !(cell.r >= rect.r1 && cell.r <= rect.r2 && cell.c >= rect.c1 && cell.c <= rect.c2)
+  );
+  if (newRects.length !== userRects.length) {
+    moveHistory.push([...userRects]);
+    userRects = newRects;
+    draw();
+  }
+});
+
+// Touch support
+canvas.addEventListener('touchstart', e => {
+  if (solved) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  const cell = getCell(t.clientX, t.clientY);
+  if (cell) { dragStart = cell; dragEnd = cell; draw(); }
+}, { passive: false });
+canvas.addEventListener('touchmove', e => {
+  if (!dragStart || solved) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  const cell = getCell(t.clientX, t.clientY);
+  if (cell) { dragEnd = cell; draw(); }
+}, { passive: false });
+canvas.addEventListener('touchend', e => {
+  e.preventDefault();
+  if (!dragStart || !dragEnd || solved) { dragStart = dragEnd = null; return; }
+  commitRect();
+}, { passive: false });
+
+function commitRect() {
+  const r1 = Math.min(dragStart.r, dragEnd.r), c1 = Math.min(dragStart.c, dragEnd.c);
+  const r2 = Math.max(dragStart.r, dragEnd.r), c2 = Math.max(dragStart.c, dragEnd.c);
+
+  moveHistory.push([...userRects]);
+  userRects = [...userRects, { r1, c1, r2, c2, color: userRects.length }];
+  dragStart = dragEnd = null;
+  draw();
+}
+
+// ---- CONTROLS ----
+function undo() {
+  if (!moveHistory.length) return;
+  userRects = moveHistory.pop();
+  draw();
+}
+function reset() {
+  moveHistory.push([...userRects]);
+  userRects = [];
+  draw();
+}
+function check() {
+  if (checkSolution(puzzle, userRects)) {
+    solved = true;
+    document.getElementById('solved-banner').classList.add('show');
+    showToast('🎉 Puzzle solved!', false);
+    draw();
+  } else {
+    showToast('Not quite right — keep trying!', true);
+  }
+}
+function newPuzzle() {
+  puzzle = generatePuzzle(puzzle.rows, puzzle.cols);
+  userRects = [];
+  moveHistory = [];
+  solved = false;
+  document.getElementById('solved-banner').classList.remove('show');
+  draw();
+}
+function goHome() {
+  document.getElementById('play-screen').style.display = 'none';
+  document.getElementById('home-screen').style.display = 'flex';
+}
+
+// ---- START ----
+function startGame(rows, cols, diff) {
+  const maxSize = Math.min(480, window.innerWidth - 48);
+  cellSize = Math.floor(maxSize / Math.max(rows, cols));
+  canvas.width = cellSize * cols;
+  canvas.height = cellSize * rows;
+  puzzle = generatePuzzle(rows, cols);
+  userRects = [];
+  moveHistory = [];
+  solved = false;
+  document.getElementById('play-info').textContent = `${diff} • ${rows}×${cols}`;
+  document.getElementById('solved-banner').classList.remove('show');
+  document.getElementById('home-screen').style.display = 'none';
+  document.getElementById('play-screen').style.display = 'flex';
+  draw();
+}
+
+// ---- TOAST ----
+let toastTimer;
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ---- DOWNLOAD ----
+function downloadFile() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'shikaku.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// roundRect polyfill for older browsers
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    this.beginPath();
+    this.moveTo(x+r, y);
+    this.lineTo(x+w-r, y);
+    this.quadraticCurveTo(x+w, y, x+w, y+r);
+    this.lineTo(x+w, y+h-r);
+    this.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    this.lineTo(x+r, y+h);
+    this.quadraticCurveTo(x, y+h, x, y+h-r);
+    this.lineTo(x, y+r);
+    this.quadraticCurveTo(x, y, x+r, y);
+    this.closePath();
+  };
+}
+</script>
+
+
+<div class="paintRoot" id="paintRootID"></div></body><style>
+                    @media print {
+                        #linewize-protect {
+                            display: none !important;
+                        }
+                    }</style></html>
