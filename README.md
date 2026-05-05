@@ -1,12 +1,13 @@
 
 # Shikaku Unlimited
 
-This is based off of a Japanese number puzzle (the word litterally meaning square)
-
-### Current URL
-The Cloudflare URL is (here)[shikaku-unlimited.pages.dev]
+This is based off of a Japanese number puzzle (the word literally meaning square)
 
 ![Logo](https://res.cloudinary.com/dr47afozw/image/upload/v1778024120/ez322ngvrz3inpfhhufb.jpg)
+
+### Current URL
+The Cloudflare URL for the game is [here](https://shikaku-unlimited.pages.dev)
+
 
 
 ## Features
