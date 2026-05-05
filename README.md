@@ -3,7 +3,8 @@
 
 This is based off of a Japanese number puzzle (the word litterally meaning square)
 
-
+### Current URL
+The Cloudflare URL is (here)[shikaku-unlimited.pages.dev]
 
 ![Logo](https://res.cloudinary.com/dr47afozw/image/upload/v1778024120/ez322ngvrz3inpfhhufb.jpg)
 
@@ -17,7 +18,8 @@ This is based off of a Japanese number puzzle (the word litterally meaning squar
 - No JavaScript needed
 - Simple Instructions included
 - It's really fun and has infinite puzzles
-- All open source on [Gitlab](https://gitlab.com/linewize-sucks/shikaku-unlimited/)## Deployment
+- All open source on [Gitlab](https://gitlab.com/linewize-sucks/shikaku-unlimited/)
+## Deployment
 
 To deploy this project you can use just download it, use a static host, or if your using Cloudflare pages,set your build command to
 
