@@ -5,6 +5,9 @@ This is based off of a Japanese number puzzle (the word litterally meaning squar
 
 
 
+![Logo](https://res.cloudinary.com/dr47afozw/image/upload/v1778024120/ez322ngvrz3inpfhhufb.jpg)
+
+
 ## Features
 
 - 10x10 grid with 20-25 randomly generated clues
