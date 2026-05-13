@@ -2,84 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,    initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shikaku Unlimited</title>
-<link rel="icon" type="image/x-icon" href="https://gitlab.com/linewize-sucks/shikaku-unlimited/-/raw/main/favicon.ico?ref_type=heads">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <style>
-*,    :   :   before,    :   :   after{box-sizing:    border-box;margin:    0;padding:    0}
-body{font-family:    'Segoe UI',    system-ui,    sans-serif;background:    #f0f2f8;color:    #1a1d2e;min-height:    100vh;display:    flex;flex-direction:    column;align-items:    center;padding:    24px 16px}<style>
-h1{font-size:    2.5rem;font-weight:    700;lettefr-spacing:    -1px;margin-bottom:    4px}
-.subtitle{color:    #6b7280;font-size:    .95rem;margin-bottom:    24px}
-.screen{width:    100%;max-width:    520px}
+*, ::before, ::after{box-sizing: border-box;margin: 0;padding: 0}
+body{font-family: 'Segoe UI', system-ui, sans-serif;background: #f0f2f8;color: #1a1d2e;min-height: 100vh;display: flex;flex-direction: column;align-items: center;padding: 24px 16px}
+h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
+.subtitle{color: #6b7280;font-size: .95rem;margin-bottom: 24px}
+.screen{width: 100%;max-width: 520px}
 
-#home-screen{display:    flex;flex-direction:    column;align-items:    center}
-.hero{text-align:    center;margin-bottom:    32px}
-.badge{display:    inline-flex;align-items:    center;gap:    6px;background:    #e8eaf8;color:    #4f5fc4;border-radius:    999px;padding:    4px 14px;font-size:    .8rem;font-weight:    600;margin-bottom:    16px}
-.desc{color:    #6b7280;max-width:    360px;line-height:    1.6;margin:    0 auto}
-.cards{display:    grid;grid-template-columns:    1fr;gap:    14px;width:    100%;margin-bottom:    32px}
-.card{background:    white;border:    1px solid #e5e7eb;border-radius:    14px;padding:    20px 14px;cursor:    pointer;transition:    all .2s;text-align:    left;position:    relative;overflow:    hidden}
-.card:   hover{transform:    translateY(-3px);box-shadow:    0 8px 24px rgba(0,    0,    0,    .1)}
-.card-icon{width:    44px;height:    44px;border-radius:    10px;display:    flex;align-items:    center;justify-content:    center;font-size:    1.3rem;margin-bottom:    12px}
-.card h3{font-size:    1.05rem;font-weight:    600;margin-bottom:    2px}
-.card p{font-size:    .8rem;color:    #6b7280}
-.challenge .card-icon{background:    linear-gradient(135deg,    #a78bfa,    #ec4899)}
-.rules{text-align:    center}
-.rules h2{font-size:    1rem;font-weight:    600;margin-bottom:    10px}
-.rules p{font-size:    .85rem;color:    #6b7280;line-height:    1.8}
+#home-screen{display: flex;flex-direction: column;align-items: center}
+.hero{text-align: center;margin-bottom: 32px}
+.badge{display: inline-flex;align-items: center;gap: 6px;background: #e8eaf8;color: #4f5fc4;border-radius: 999px;padding: 4px 14px;font-size: .8rem;font-weight: 600;margin-bottom: 16px}
+.desc{color: #6b7280;max-width: 360px;line-height: 1.6;margin: 0 auto}
+.cards{display: grid;grid-template-columns: 1fr;gap: 14px;width: 100%;margin-bottom: 32px}
+.card{background: white;border: 1px solid #e5e7eb;border-radius: 14px;padding: 20px 14px;cursor: pointer;transition: all .2s;text-align: left;position: relative;overflow: hidden}
+.card:hover{transform: translateY(-3px);box-shadow: 0 8px 24px rgba(0, 0, 0, .1)}
+.card-icon{width: 44px;height: 44px;border-radius: 10px;display: flex;align-items: center;justify-content: center;font-size: 1.3rem;margin-bottom: 12px}
+.card h3{font-size: 1.05rem;font-weight: 600;margin-bottom: 2px}
+.card p{font-size: .8rem;color: #6b7280}
+.challenge .card-icon{background: linear-gradient(135deg, #a78bfa, #ec4899)}
+.rules{text-align: center}
+.rules h2{font-size: 1rem;font-weight: 600;margin-bottom: 10px}
+.rules p{font-size: .85rem;color: #6b7280;line-height: 1.8}
+.video-container {
+  margin: 20px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.video-container iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
 
-#play-screen{display:    none;flex-direction:    column;align-items:    center}
-.play-header{display:    flex;align-items:    center;justify-content:    space-between;width:    100%;max-width:    520px;margin-bottom:    20px}
-.btn-ghost{background:    none;border:    1px solid #e5e7eb;border-radius:    8px;padding:    6px 14px;cursor:    pointer;font-size:    .85rem;display:    flex;align-items:    center;gap:    6px;color:    #374151}
-.btn-ghost:   hover{background:    #f3f4f6}
-.play-title{text-align:    center}
-.play-title h2{font-size:    1.4rem;font-weight:    700}
-.play-title span{font-size:    .8rem;color:    #6b7280}
-.spacer{width:    80px}
+#play-screen{display: none;flex-direction: column;align-items: center}
+.play-header{display: flex;align-items: center;justify-content: space-between;width: 100%;max-width: 520px;margin-bottom: 20px}
+.btn-ghost{background: none;border: 1px solid #e5e7eb;border-radius: 8px;padding: 6px 14px;cursor: pointer;font-size: .85rem;display: flex;align-items: center;gap: 6px;color: #374151}
+.btn-ghost:hover{background: #f3f4f6}
+.play-title{text-align: center}
+.play-title h2{font-size: 1.4rem;font-weight: 700}
+.play-title span{font-size: .8rem;color: #6b7280}
+.spacer{width: 80px}
 
-#solved-banner{display:    none;align-items:    center;gap:    10px;background:    #ecfdf5;border:    1px solid #a7f3d0;border-radius:    12px;padding:    10px 20px;margin-bottom:    16px;color:    #065f46;font-weight:    600}
-#solved-banner.show{display:    flex}
+#solved-banner{display: none;align-items: center;gap: 10px;background: #ecfdf5;border: 1px solid #a7f3d0;border-radius: 12px;padding: 10px 20px;margin-bottom: 16px;color: #065f46;font-weight: 600}
+#solved-banner.show{display: flex}
 
-canvas{display:    block;border-radius:    10px;box-shadow:    0 4px 20px rgba(0,    0,    0,    .12);cursor:    crosshair;touch-action:    none}
-.hint{font-size:    .78rem;color:    #9ca3af;margin-top:    8px}
+canvas{display: block;border-radius: 10px;box-shadow: 0 4px 20px rgba(0, 0, 0, .12);cursor: crosshair;touch-action: none}
+.hint{font-size: .78rem;color: #9ca3af;margin-top: 8px}
 
-.controls{display:    flex;flex-wrap:    wrap;gap:    10px;justify-content:    center;margin-top:    20px}
-.btn{border:    none;border-radius:    8px;padding:    8px 18px;cursor:    pointer;font-size:    .85rem;font-weight:    500;display:    inline-flex;align-items:    center;gap:    6px;transition:    opacity .15s}
-.btn:   disabled{opacity:    .4;cursor:    not-allowed}
-.btn-outline{background:    white;border:    1px solid #e5e7eb;color:    #374151}
-.btn-outline:   hover:   not(:   disabled){background:    #f3f4f6}
-.btn-primary{background:    #4f5fc4;color:    white}
-.btn-primary:   hover:   not(:   disabled){background:    #3d4da8}
-.btn-secondary{background:    #e5e7eb;color:    #374151}
-.btn-secondary:   hover:   not(:   disabled){background:    #d1d5db}
+.controls{display: flex;flex-wrap: wrap;gap: 10px;justify-content: center;margin-top: 20px}
+.btn{border: none;border-radius: 8px;padding: 8px 18px;cursor: pointer;font-size: .85rem;font-weight: 500;display: inline-flex;align-items: center;gap: 6px;transition: opacity .15s}
+.btn:disabled{opacity: .4;cursor: not-allowed}
+.btn-outline{background: white;border: 1px solid #e5e7eb;color: #374151}
+.btn-outline:hover:not(:disabled){background: #f3f4f6}
+.btn-primary{background: #4f5fc4;color: white}
+.btn-primary:hover:not(:disabled){background: #3d4da8}
+.btn-secondary{background: #e5e7eb;color: #374151}
+.btn-secondary:hover:not(:disabled){background: #d1d5db}
 
-.stats{margin-top:    16px;font-size:    .85rem;color:    #6b7280;display:    flex;gap:    20px}
-.stats strong{color:    #1a1d2e}
+.stats{margin-top: 16px;font-size: .85rem;color: #6b7280;display: flex;gap: 20px}
+.stats strong{color: #1a1d2e}
 
-.toast{position:    fixed;bottom:    24px;left:    50%;transform:    translateX(-50%);background:    #1a1d2e;color:    white;padding:    10px 20px;border-radius:    10px;font-size:    .9rem;opacity:    0;transition:    opacity .3s;pointer-events:    none;z-index:    999;white-space:    nowrap}
-.toast.error{background:    #dc2626}
-.toast.show{opacity:    1}
+.toast{position: fixed;bottom: 24px;left: 50%;transform: translateX(-50%);background: #1a1d2e;color: white;padding: 10px 20px;border-radius: 10px;font-size: .9rem;opacity: 0;transition: opacity .3s;pointer-events: none;z-index: 999;white-space: nowrap}
+.toast.error{background: #dc2626}
+.toast.show{opacity: 1}
 
 .download-btn {
-  margin-top:    20px;
-  background:    #4f5fc4;
-  color:    white;
-  border:    none;
-  border-radius:    8px;
-  padding:    10px 20px;
-  font-size:    1rem;
-  cursor:    pointer;
-  display:    inline-flex;
-  align-items:    center;
-  gap:    8px;
-  transition:    background 0.2s;
+  margin-top: 20px;
+  background: #4f5fc4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
 }
 
-.download-btn:   hover {
-  background:    #3d4da8;
+.download-btn:hover {
+  background: #3d4da8;
 }
 
-@media (max-width:    480px){
-h1{font-size:    2rem}
+@media (max-width: 480px){
+h1{font-size: 2rem}
 }
 </style>
 </head>
@@ -92,7 +103,7 @@ h1{font-size:    2rem}
    <p class="desc">Divide the grid into rectangles so each rectangle contains exactly one number equal to its area.</p>
  </div>
  <div class="cards">
-   <div class="card challenge" onclick="startGame(10,    10,    'Challenge')">
+   <div class="card challenge" onclick="startGame(10, 10, 'Challenge')">
      <div class="card-icon">🟪</div>
      <h3>Play</h3><p>10 × 10 grid • 20-25 clues</p>
    </div>
@@ -105,8 +116,13 @@ h1{font-size:    2rem}
      3. That number must equal the area of the rectangle.<br>
      4. All cells must be covered with no overlaps.
    </p>
+   
+   <div class="video-container">
+     <iframe frameBorder="0" width="740" height="360" webkitallowfullscreen mozallowfullscreen allowfullscreen src="https://www.awesomescreenshot.com/embed?id=52517854&shareKey=480ad8e596f48b7ae7f1644ca6746218"></iframe>
+   </div>
+   
    <p>
-     The Gitlab Repo for this is <a href="https:   //gitlab.com/linewize-sucks/shikaku-unlimited">here</a>
+     The Gitlab Repo for this is <a href="https://gitlab.com/linewize-sucks/shikaku-unlimited">here</a>
    </p>
  </div>
  <button class="download-btn" onclick="downloadGame()">
@@ -133,45 +149,45 @@ h1{font-size:    2rem}
    <button class="btn btn-secondary" onclick="newPuzzle()">✦ New Puzzle</button>
  </div>
  <div class="stats">
-   <span>Rectangles:    <strong id="stat-rects">0</strong></span>
-   <span>Clues:    <strong id="stat-clues">0</strong></span>
+   <span>Rectangles: <strong id="stat-rects">0</strong></span>
+   <span>Clues: <strong id="stat-clues">0</strong></span>
  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],    a[j]]=[a[j],    a[i]]}return a}
-function generatePartition(r,    c){
-  const g=Array.from({length:    r},    ()=>Array(c).fill(-1));
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i], a[j]]=[a[j], a[i]]}return a}
+function generatePartition(r, c){
+  const g=Array.from({length: r}, ()=>Array(c).fill(-1));
   let id=0;
   const rects=[];
   for(let i=0;i<r;i++)for(let j=0;j<c;j++){
     if(g[i][j]!==-1)continue;
-    const maxH=Math.min(r-i,    5),    maxW=Math.min(c-j,    5),    opts=[];
+    const maxH=Math.min(r-i, 5), maxW=Math.min(c-j, 5), opts=[];
     for(let h=1;h<=maxH;h++)for(let w=1;w<=maxW;w++){
       let free=true;
       for(let dr=0;dr<h&&free;dr++)for(let dc=0;dc<w&&free;dc++)if(g[i+dr][j+dc]!==-1)free=false;
-      if(free)opts.push({h,    w})
+      if(free)opts.push({h, w})
     }
     if(!opts.length)continue;
-    const w=shuffleArray(opts).sort((a,    b)=>b.h*b.w-a.h*a.w),    pick=Math.random()<.7?w[0]:    w[Math.floor(Math.random()*w.length)];
+    const w=shuffleArray(opts).sort((a, b)=>b.h*b.w-a.h*a.w), pick=Math.random()<.7?w[0]: w[Math.floor(Math.random()*w.length)];
     for(let dr=0;dr<pick.h;dr++)for(let dc=0;dc<pick.w;dc++)g[i+dr][j+dc]=id;
-    rects.push({id:    id++,    r:    i,    c:    j,    h:    pick.h,    w:    pick.w,    area:    pick.h*pick.w})
+    rects.push({id: id++, r: i, c: j, h: pick.h, w: pick.w, area: pick.h*pick.w})
   }
-  return{g,    rects}
+  return{g, rects}
 }
-function generatePuzzle(r,    c){
+function generatePuzzle(r, c){
   let clues={};
   let validPuzzle = false;
   
   // Keep generating until we have 20-25 clues
   while(!validPuzzle){
-    const{rects}=generatePartition(r,    c);
+    const{rects}=generatePartition(r, c);
     clues={};
     rects.forEach(rect=>{
-      const dr=Math.floor(Math.random()*rect.h),    dc=Math.floor(Math.random()*rect.w);
-      clues[`${rect.r+dr},    ${rect.c+dc}`]=rect.area;
+      const dr=Math.floor(Math.random()*rect.h), dc=Math.floor(Math.random()*rect.w);
+      clues[`${rect.r+dr}, ${rect.c+dc}`]=rect.area;
     });
     
     // Check if we have the right number of clues
@@ -181,12 +197,12 @@ function generatePuzzle(r,    c){
     }
   }
   
-  return{r,    c,    clues}
+  return{r, c, clues}
 }
-function checkSolution(p,    {r,    c,    clues}){
-  const cov=Array.from({length:    r},    ()=>Array(c).fill(-1));
+function checkSolution(p, {r, c, clues}){
+  const cov=Array.from({length: r}, ()=>Array(c).fill(-1));
   for(let i=0;i<p.length;i++){
-    const{r1,    c1,    r2,    c2}=p[i];
+    const{r1, c1, r2, c2}=p[i];
     for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){
       if(x<0||x>=r||y<0||y>=c||cov[x][y]!==-1)return false;
       cov[x][y]=i
@@ -194,10 +210,10 @@ function checkSolution(p,    {r,    c,    clues}){
   }
   for(let i=0;i<r;i++)for(let j=0;j<c;j++)if(cov[i][j]===-1)return false;
   for(let i=0;i<p.length;i++){
-    const{r1,    c1,    r2,    c2}=p[i],    area=(r2-r1+1)*(c2-c1+1);
-    let cnt=0,    val=0;
+    const{r1, c1, r2, c2}=p[i], area=(r2-r1+1)*(c2-c1+1);
+    let cnt=0, val=0;
     for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){
-      const k=`${x},    ${y}`;
+      const k=`${x}, ${y}`;
       if(clues[k]!==undefined){cnt++;val=clues[k]}
     }
     if(cnt!==1||val!==area)return false
@@ -206,14 +222,14 @@ function checkSolution(p,    {r,    c,    clues}){
 }
 
 // Function to check if two rectangles overlap
-function rectanglesOverlap(r1,    r2) {
+function rectanglesOverlap(r1, r2) {
   return r1.r1 <= r2.r2 && r1.r2 >= r2.r1 && r1.c1 <= r2.c2 && r1.c2 >= r2.c1;
 }
 
 // Function to check if a new rectangle overlaps with any existing rectangles
-function hasOverlap(newRect,    existingRects) {
+function hasOverlap(newRect, existingRects) {
   for (const rect of existingRects) {
-    if (rectanglesOverlap(newRect,    rect)) {
+    if (rectanglesOverlap(newRect, rect)) {
       return true;
     }
   }
@@ -221,100 +237,100 @@ function hasOverlap(newRect,    existingRects) {
 }
 
 const COLORS=[
-['rgba(147,    197,    23,    .65)',    '#3b82f6'],     ['rgba(110,    231,    183,    .65)',    '#10b981'],     ['rgba(253,    211,    77,    .65)',    '#f59e0b'],       
-['rgba(252,    165,    165,    .65)',    '#ef4444'],     ['rgba(196,    181,    253,    .65)',    '#8b5cf6'],     ['rgba(103,    232,    249,    .65)',    '#06b6d4'],       
-['rgba(253,    186,    116,    .65)',    '#f97316'],     ['rgba(249,    168,    212,    .65)',    '#ec4899'],     ['rgba(153,    246,    228,    .65)',    '#14b8a6'],       
-['rgba(165,    180,    252,    .65)',    '#6366f1'],     ['rgba(187,    247,    208,    .65)',    '#22c55e'],     ['rgba(240,    171,    252,    .65)',    '#d946ef']
+['rgba(147, 197, 23, .65)', '#3b82f6'],  ['rgba(110, 231, 183, .65)', '#10b981'],  ['rgba(253, 211, 77, .65)', '#f59e0b'],        
+['rgba(252, 165, 165, .65)', '#ef4444'],  ['rgba(196, 181, 253, .65)', '#8b5cf6'],  ['rgba(103, 232, 249, .65)', '#06b6d4'],        
+['rgba(253, 186, 116, .65)', '#f97316'],  ['rgba(249, 168, 212, .65)', '#ec4899'],  ['rgba(153, 246, 228, .65)', '#14b8a6'],        
+['rgba(165, 180, 252, .65)', '#6366f1'],  ['rgba(187, 247, 208, .65)', '#22c55e'],  ['rgba(240, 171, 252, .65)', '#d946ef']
 ];
 
-let puzzle=null,    userRects=[],    moveHistory=[],    solved=false,    dragStart=null,    dragEnd=null,    cellSize=48;
+let puzzle=null, userRects=[], moveHistory=[], solved=false, dragStart=null, dragEnd=null, cellSize=48;
 let dragThreshold = 5;
 let isDragging = false;
 
-const canvas=document.getElementById('grid-canvas'),    ctx=canvas.getContext('2d');
+const canvas=document.getElementById('grid-canvas'), ctx=canvas.getContext('2d');
 
 function draw(){
  if(!puzzle)return;
- const{r,    c,    clues}=puzzle;
+ const{r, c, clues}=puzzle;
  canvas.width = c * cellSize;
  canvas.height = r * cellSize;
- ctx.clearRect(0,    0,    canvas.width,    canvas.height);
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
  ctx.fillStyle='#fff';
  ctx.beginPath();
- ctx.roundRect(0,    0,    canvas.width,    canvas.height,    10);
+ ctx.roundRect(0, 0, canvas.width, canvas.height, 10);
  ctx.fill();
  userRects.forEach(rect=>{
-   const[fill,    stroke]=COLORS[rect.color%COLORS.length];
+   const[fill, stroke]=COLORS[rect.color%COLORS.length];
    ctx.fillStyle=fill;
    ctx.strokeStyle=stroke;
    ctx.lineWidth=2;
-   const x=rect.c1*cellSize+2,    y=rect.r1*cellSize+2,    w=(rect.c2-rect.c1+1)*cellSize-4,    h=(rect.r2-rect.r1+1)*cellSize-4;
+   const x=rect.c1*cellSize+2, y=rect.r1*cellSize+2, w=(rect.c2-rect.c1+1)*cellSize-4, h=(rect.r2-rect.r1+1)*cellSize-4;
    ctx.beginPath();
-   ctx.roundRect(x,    y,    w,    h,    4);
+   ctx.roundRect(x, y, w, h, 4);
    ctx.fill();
    ctx.stroke();
  });
  if(dragStart&&dragEnd&&isDragging){
-   const r1=Math.min(dragStart.r,    dragEnd.r),    c1=Math.min(dragStart.c,    dragEnd.c),    r2=Math.max(dragStart.r,    dragEnd.r),    c2=Math.max(dragStart.c,    dragEnd.c);
+   const r1=Math.min(dragStart.r, dragEnd.r), c1=Math.min(dragStart.c, dragEnd.c), r2=Math.max(dragStart.r, dragEnd.r), c2=Math.max(dragStart.c, dragEnd.c);
    
    // Check if the new rectangle would overlap with existing ones
-   const newRect = {r1,    c1,    r2,    c2};
-   const wouldOverlap = hasOverlap(newRect,    userRects);
+   const newRect = {r1, c1, r2, c2};
+   const wouldOverlap = hasOverlap(newRect, userRects);
    
    // Use different colors based on overlap status
    if (wouldOverlap) {
-     ctx.fillStyle='rgba(239,    68,    68,    .25)';  // Red for overlap
-     ctx.strokeStyle='rgba(239,    68,    68,    .8)';
+     ctx.fillStyle='rgba(239, 68, 68, .25)';  // Red for overlap
+     ctx.strokeStyle='rgba(239, 68, 68, .8)';
    } else {
-     ctx.fillStyle='rgba(79,    95,    196,    .18)';  // Blue for valid
-     ctx.strokeStyle='rgba(79,    95,    196,    .6)';
+     ctx.fillStyle='rgba(79, 95, 196, .18)';  // Blue for valid
+     ctx.strokeStyle='rgba(79, 95, 196, .6)';
    }
    
    ctx.lineWidth=2;
    ctx.beginPath();
-   ctx.roundRect(c1*cellSize+1,    r1*cellSize+1,    (c2-c1+1)*cellSize-2,    (r2-r1+1)*cellSize-2,    4);
+   ctx.roundRect(c1*cellSize+1, r1*cellSize+1, (c2-c1+1)*cellSize-2, (r2-r1+1)*cellSize-2, 4);
    ctx.fill();
    ctx.stroke();
  }
- ctx.strokeStyle='rgba(0,    0,    0,    .1)';
+ ctx.strokeStyle='rgba(0, 0, 0, .1)';
  ctx.lineWidth=1;
- for(let i=0;i<=r;i++){ctx.beginPath();ctx.moveTo(0,    i*cellSize);ctx.lineTo(c*cellSize,    i*cellSize);ctx.stroke()}
- for(let i=0;i<=c;i++){ctx.beginPath();ctx.moveTo(i*cellSize,    0);ctx.lineTo(i*cellSize,    r*cellSize);ctx.stroke()}
- const fs=Math.max(12,    cellSize*.42);
- ctx.font=`bold ${fs}px 'Segoe UI',    system-ui,    sans-serif`;
+ for(let i=0;i<=r;i++){ctx.beginPath();ctx.moveTo(0, i*cellSize);ctx.lineTo(c*cellSize, i*cellSize);ctx.stroke()}
+ for(let i=0;i<=c;i++){ctx.beginPath();ctx.moveTo(i*cellSize, 0);ctx.lineTo(i*cellSize, r*cellSize);ctx.stroke()}
+ const fs=Math.max(12, cellSize*.42);
+ ctx.font=`bold ${fs}px 'Segoe UI', system-ui, sans-serif`;
  ctx.textAlign='center';
  ctx.textBaseline='middle';
- Object.entries(clues).forEach(([k,    v])=>{
-   const[r,    c]=k.split(',    ').map(Number);
-   ctx.fillStyle='rgba(0,    0,    0,    .85)';
-   ctx.fillText(v,    c*cellSize+cellSize/2,    r*cellSize+cellSize/2);
+ Object.entries(clues).forEach(([k, v])=>{
+   const[r, c]=k.split(', ').map(Number);
+   ctx.fillStyle='rgba(0, 0, 0, .85)';
+   ctx.fillText(v, c*cellSize+cellSize/2, r*cellSize+cellSize/2);
  });
  updateStats();
 }
 
 function updateStats(){
  document.getElementById('stat-rects').textContent=userRects.length;
- document.getElementById('stat-clues').textContent=puzzle?Object.keys(puzzle.clues).length:    0;
+ document.getElementById('stat-clues').textContent=puzzle?Object.keys(puzzle.clues).length: 0;
  document.getElementById('btn-undo').disabled=moveHistory.length===0||solved;
  document.getElementById('btn-reset').disabled=solved;
  document.getElementById('btn-check').disabled=solved;
 }
 
-function getCell(x,    y){
+function getCell(x, y){
  const rect=canvas.getBoundingClientRect();
  const c=Math.floor((x-rect.left)/cellSize);
  const r=Math.floor((y-rect.top)/cellSize);
- return r>=0&&r<puzzle.r&&c>=0&&c<puzzle.c?{r,    c}:    null;
+ return r>=0&&r<puzzle.r&&c>=0&&c<puzzle.c?{r, c}: null;
 }
 
 // Mouse event handlers
-canvas.addEventListener('mousedown',    e=>{if(solved||e.button!==0)return;e.preventDefault();const c=getCell(e.clientX,    e.clientY);if(c){dragStart=c;dragEnd=c;isDragging=false;draw()}});
-canvas.addEventListener('mousemove',    e=>{if(!dragStart||solved)return;const c=getCell(e.clientX,    e.clientY);if(c){dragEnd=c;
+canvas.addEventListener('mousedown', e=>{if(solved||e.button!==0)return;e.preventDefault();const c=getCell(e.clientX, e.clientY);if(c){dragStart=c;dragEnd=c;isDragging=false;draw()}});
+canvas.addEventListener('mousemove', e=>{if(!dragStart||solved)return;const c=getCell(e.clientX, e.clientY);if(c){dragEnd=c;
   const dx = Math.abs(dragEnd.c - dragStart.c);
   const dy = Math.abs(dragEnd.r - dragStart.r);
   if(dx > 0 || dy > 0) isDragging = true;
   draw()}});
-canvas.addEventListener('mouseup',    e=>{if(e.button!==0)return;if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;return;}
+canvas.addEventListener('mouseup', e=>{if(e.button!==0)return;if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;return;}
   // Only create rectangle if dragging occurred
   if(isDragging){
     commitRect();
@@ -326,17 +342,17 @@ canvas.addEventListener('mouseup',    e=>{if(e.button!==0)return;if(!dragStart||
   isDragging=false;
   draw();
 });
-canvas.addEventListener('mouseleave',    ()=>{if(dragStart){dragStart=dragEnd=null;isDragging=false;draw()}});
-canvas.addEventListener('contextmenu',    e=>{e.preventDefault();if(solved)return;const c=getCell(e.clientX,    e.clientY);if(!c)return;const n=userRects.filter(r=>!(c.r>=r.r1&&c.r<=r.r2&&c.c>=r.c1&&c.c<=r.c2));if(n.length!==userRects.length){moveHistory.push([...userRects]);userRects=n;draw()}});
+canvas.addEventListener('mouseleave', ()=>{if(dragStart){dragStart=dragEnd=null;isDragging=false;draw()}});
+canvas.addEventListener('contextmenu', e=>{e.preventDefault();if(solved)return;const c=getCell(e.clientX, e.clientY);if(!c)return;const n=userRects.filter(r=>!(c.r>=r.r1&&c.r<=r.r2&&c.c>=r.c1&&c.c<=r.c2));if(n.length!==userRects.length){moveHistory.push([...userRects]);userRects=n;draw()}});
 
 // Touch event handlers
-canvas.addEventListener('touchstart',    e=>{if(solved)return;e.preventDefault();const t=e.touches[0],    c=getCell(t.clientX,    t.clientY);if(c){dragStart=c;dragEnd=c;isDragging=false;draw()}},    {passive:    false});
-canvas.addEventListener('touchmove',    e=>{if(!dragStart||solved)return;e.preventDefault();const t=e.touches[0],    c=getCell(t.clientX,    t.clientY);if(c){dragEnd=c;
+canvas.addEventListener('touchstart', e=>{if(solved)return;e.preventDefault();const t=e.touches[0], c=getCell(t.clientX, t.clientY);if(c){dragStart=c;dragEnd=c;isDragging=false;draw()}}, {passive: false});
+canvas.addEventListener('touchmove', e=>{if(!dragStart||solved)return;e.preventDefault();const t=e.touches[0], c=getCell(t.clientX, t.clientY);if(c){dragEnd=c;
   const dx = Math.abs(dragEnd.c - dragStart.c);
   const dy = Math.abs(dragEnd.r - dragStart.r);
   if(dx > 0 || dy > 0) isDragging = true;
-  draw()}},    {passive:    false});
-canvas.addEventListener('touchend',    e=>{e.preventDefault();if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;isDragging=false;return;}
+  draw()}}, {passive: false});
+canvas.addEventListener('touchend', e=>{e.preventDefault();if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;isDragging=false;return;}
   // Only create rectangle if dragging occurred
   if(isDragging){
     commitRect();
@@ -347,17 +363,17 @@ canvas.addEventListener('touchend',    e=>{e.preventDefault();if(!dragStart||!dr
   dragStart=dragEnd=null;
   isDragging=false;
   draw();
-},    {passive:    false});
+}, {passive: false});
 
 function commitRect(){
- const r1=Math.min(dragStart.r,    dragEnd.r),    c1=Math.min(dragStart.c,    dragEnd.c),    r2=Math.max(dragStart.r,    dragEnd.r),    c2=Math.max(dragStart.c,    dragEnd.c);
+ const r1=Math.min(dragStart.r, dragEnd.r), c1=Math.min(dragStart.c, dragEnd.c), r2=Math.max(dragStart.r, dragEnd.r), c2=Math.max(dragStart.c, dragEnd.c);
  
  // Create the new rectangle
- const newRect = {r1,    c1,    r2,    c2,    color:    userRects.length};
+ const newRect = {r1, c1, r2, c2, color: userRects.length};
  
  // Check for overlap with existing rectangles
- if (hasOverlap(newRect,    userRects)) {
-   showToast('Rectangles cannot overlap!',    true);
+ if (hasOverlap(newRect, userRects)) {
+   showToast('Rectangles cannot overlap!', true);
    dragStart=dragEnd=null;
    isDragging=false;
    draw();
@@ -365,7 +381,7 @@ function commitRect(){
  }
  
  moveHistory.push([...userRects]);
- userRects=[...userRects,    newRect];
+ userRects=[...userRects, newRect];
  dragStart=dragEnd=null;
  isDragging=false;
  draw();
@@ -373,16 +389,16 @@ function commitRect(){
 
 function undo(){if(!moveHistory.length)return;userRects=moveHistory.pop();draw()}
 function reset(){moveHistory.push([...userRects]);userRects=[];draw()}
-function check(){if(checkSolution(userRects,    puzzle)){solved=true;document.getElementById('solved-banner').classList.add('show');showToast('🎉 Puzzle solved!',    false);draw()}else{showToast('Not quite right — keep trying!',    true)}}
-function newPuzzle(){puzzle=generatePuzzle(puzzle.r,    puzzle.c);userRects=[];moveHistory=[];solved=false;document.getElementById('solved-banner').classList.remove('show');draw()}
+function check(){if(checkSolution(userRects, puzzle)){solved=true;document.getElementById('solved-banner').classList.add('show');showToast('🎉 Puzzle solved!', false);draw()}else{showToast('Not quite right — keep trying!', true)}}
+function newPuzzle(){puzzle=generatePuzzle(puzzle.r, puzzle.c);userRects=[];moveHistory=[];solved=false;document.getElementById('solved-banner').classList.remove('show');draw()}
 function goHome(){document.getElementById('play-screen').style.display='none';document.getElementById('home-screen').style.display='flex'}
 
-function startGame(r,    c,    d){
- const maxSize=Math.min(480,    window.innerWidth-48);
- cellSize=Math.floor(maxSize/Math.max(r,    c));
+function startGame(r, c, d){
+ const maxSize=Math.min(480, window.innerWidth-48);
+ cellSize=Math.floor(maxSize/Math.max(r, c));
  canvas.width=cellSize*c;
  canvas.height=cellSize*r;
- puzzle=generatePuzzle(r,    c);
+ puzzle=generatePuzzle(r, c);
  userRects=[];
  moveHistory=[];
  solved=false;
@@ -394,18 +410,18 @@ function startGame(r,    c,    d){
 }
 
 let toastTimer;
-function showToast(msg,    isError){
+function showToast(msg, isError){
  const t=document.getElementById('toast');
  t.textContent=msg;
- t.className='toast'+(isError?' error':    '')+' show';
+ t.className='toast'+(isError?' error': '')+' show';
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>t.classList.remove('show'),    2800);
+ toastTimer=setTimeout(()=>t.classList.remove('show'), 2800);
 }
 
 // Download functionality
 function downloadGame() {
   const htmlContent = document.documentElement.outerHTML;
-  const blob = new Blob([htmlContent],    {type:    'text/html'});
+  const blob = new Blob([htmlContent], {type: 'text/html'});
   const url = URL.createObjectURL(blob);
   
   const a = document.createElement('a');
@@ -418,23 +434,23 @@ function downloadGame() {
   setTimeout(() => {
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
-  },    100);
+  }, 100);
   
-  showToast('🎉 Download started!',    false);
+  showToast('🎉 Download started!', false);
 }
 
 if(!CanvasRenderingContext2D.prototype.roundRect){
- CanvasRenderingContext2D.prototype.roundRect=function(x,    y,    w,    h,    r){
+ CanvasRenderingContext2D.prototype.roundRect=function(x, y, w, h, r){
    this.beginPath();
-   this.moveTo(x+r,    y);
-   this.lineTo(x+w-r,    y);
-   this.quadraticCurveTo(x+w,    y,    x+w,    y+r);
-   this.lineTo(x+w,    y+h-r);
-   this.quadraticCurveTo(x+w,    y+h,    x+w-r,    y+h);
-   this.lineTo(x+r,    y+h);
-   this.quadraticCurveTo(x,    y+h,    x,    y+h-r);
-   this.lineTo(x,    y+r);
-   this.quadraticCurveTo(x,    y,    x+r,    y);
+   this.moveTo(x+r, y);
+   this.lineTo(x+w-r, y);
+   this.quadraticCurveTo(x+w, y, x+w, y+r);
+   this.lineTo(x+w, y+h-r);
+   this.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+   this.lineTo(x+r, y+h);
+   this.quadraticCurveTo(x, y+h, x, y+h-r);
+   this.lineTo(x, y+r);
+   this.quadraticCurveTo(x, y, x+r, y);
    this.closePath();
  };
 }
