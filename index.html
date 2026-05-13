@@ -30,7 +30,7 @@ h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
   margin: 20px 0;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 .video-container iframe {
   width: 100%;
@@ -118,7 +118,7 @@ h1{font-size: 2rem}
    </p>
    
    <div class="video-container">
-     <iframe frameBorder="0" width="740" height="360" webkitallowfullscreen mozallowfullscreen allowfullscreen src="https://www.awesomescreenshot.com/embed?id=52517854&shareKey=480ad8e596f48b7ae7f1644ca6746218"></iframe>
+     <iframe frameborder="0" width="740" height="360" webkitallowfullscreen mozallowfullscreen allowfullscreen src="https://www.awesomescreenshot.com/embed?id=52517854&shareKey=480ad8e596f48b7ae7f1644ca6746218"></iframe>
    </div>
    
    <p>
@@ -187,7 +187,7 @@ function generatePuzzle(r, c){
     clues={};
     rects.forEach(rect=>{
       const dr=Math.floor(Math.random()*rect.h), dc=Math.floor(Math.random()*rect.w);
-      clues[`${rect.r+dr}, ${rect.c+dc}`]=rect.area;
+      clues[`${rect.r+dr},${rect.c+dc}`]=rect.area;
     });
     
     // Check if we have the right number of clues
@@ -213,7 +213,7 @@ function checkSolution(p, {r, c, clues}){
     const{r1, c1, r2, c2}=p[i], area=(r2-r1+1)*(c2-c1+1);
     let cnt=0, val=0;
     for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){
-      const k=`${x}, ${y}`;
+      const k=`${x},${y}`;
       if(clues[k]!==undefined){cnt++;val=clues[k]}
     }
     if(cnt!==1||val!==area)return false
@@ -237,10 +237,10 @@ function hasOverlap(newRect, existingRects) {
 }
 
 const COLORS=[
-['rgba(147, 197, 23, .65)', '#3b82f6'],  ['rgba(110, 231, 183, .65)', '#10b981'],  ['rgba(253, 211, 77, .65)', '#f59e0b'],        
-['rgba(252, 165, 165, .65)', '#ef4444'],  ['rgba(196, 181, 253, .65)', '#8b5cf6'],  ['rgba(103, 232, 249, .65)', '#06b6d4'],        
-['rgba(253, 186, 116, .65)', '#f97316'],  ['rgba(249, 168, 212, .65)', '#ec4899'],  ['rgba(153, 246, 228, .65)', '#14b8a6'],        
-['rgba(165, 180, 252, .65)', '#6366f1'],  ['rgba(187, 247, 208, .65)', '#22c55e'],  ['rgba(240, 171, 252, .65)', '#d946ef']
+['rgba(147, 197, 23, .65)', '#3b82f6'],   ['rgba(110, 231, 183, .65)', '#10b981'],   ['rgba(253, 211, 77, .65)', '#f59e0b'],         
+['rgba(252, 165, 165, .65)', '#ef4444'],   ['rgba(196, 181, 253, .65)', '#8b5cf6'],   ['rgba(103, 232, 249, .65)', '#06b6d4'],         
+['rgba(253, 186, 116, .65)', '#f97316'],   ['rgba(249, 168, 212, .65)', '#ec4899'],   ['rgba(153, 246, 228, .65)', '#14b8a6'],         
+['rgba(165, 180, 252, .65)', '#6366f1'],   ['rgba(187, 247, 208, .65)', '#22c55e'],   ['rgba(240, 171, 252, .65)', '#d946ef']
 ];
 
 let puzzle=null, userRects=[], moveHistory=[], solved=false, dragStart=null, dragEnd=null, cellSize=48;
@@ -301,7 +301,7 @@ function draw(){
  ctx.textAlign='center';
  ctx.textBaseline='middle';
  Object.entries(clues).forEach(([k, v])=>{
-   const[r, c]=k.split(', ').map(Number);
+   const[r, c]=k.split(',').map(Number);
    ctx.fillStyle='rgba(0, 0, 0, .85)';
    ctx.fillText(v, c*cellSize+cellSize/2, r*cellSize+cellSize/2);
  });
