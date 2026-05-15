@@ -23,6 +23,7 @@ The Cloudflare URL for the game is [here](https://shikaku-unlimited.pages.dev)
 - No JavaScript needed
 - Simple Instructions included
 - It's really fun and has infinite puzzles
+- Daily levels
 - All open source on [Gitlab](https://gitlab.com/linewize-sucks/shikaku-unlimited/)
 </details>
 
