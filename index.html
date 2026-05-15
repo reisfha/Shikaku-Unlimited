@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,  initial-scale=1">
-<title>Shikaku Unlimited</title>
+<meta name="viewport" content="width=device-width,   initial-scale=1">
+<title>Shikaku Unlimited - Daily Levels</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <style>
-*,  : : before,  : : after{box-sizing:  border-box;margin:  0;padding:  0}
+*,  :  :  before,  :  :  after{box-sizing:  border-box;margin:  0;padding:  0}
 body{font-family:  'Segoe UI',  system-ui,  sans-serif;background:  #f0f2f8;color:  #1a1d2e;min-height:  100vh;display:  flex;flex-direction:  column;align-items:  center;padding:  24px 16px}
 h1{font-size:  2.5rem;font-weight:  700;letter-spacing:  -1px;margin-bottom:  4px}
 .subtitle{color:  #6b7280;font-size:  .95rem;margin-bottom:  24px}
@@ -18,30 +18,22 @@ h1{font-size:  2.5rem;font-weight:  700;letter-spacing:  -1px;margin-bottom:  4p
 .desc{color:  #6b7280;max-width:  360px;line-height:  1.6;margin:  0 auto}
 .cards{display:  grid;grid-template-columns:  1fr;gap:  14px;width:  100%;margin-bottom:  32px}
 .card{background:  white;border:  1px solid #e5e7eb;border-radius:  14px;padding:  20px 14px;cursor:  pointer;transition:  all .2s;text-align:  left;position:  relative;overflow:  hidden}
-.card: hover{transform:  translateY(-3px);box-shadow:  0 8px 24px rgba(0,  0,  0,  .1)}
+.card:  hover{transform:  translateY(-3px);box-shadow:  0 8px 24px rgba(0,  0,  0,  .1)}
 .card-icon{width:  44px;height:  44px;border-radius:  10px;display:  flex;align-items:  center;justify-content:  center;font-size:  1.3rem;margin-bottom:  12px}
 .card h3{font-size:  1.05rem;font-weight:  600;margin-bottom:  2px}
 .card p{font-size:  .8rem;color:  #6b7280}
 .challenge .card-icon{background:  linear-gradient(135deg,  #a78bfa,  #ec4899)}
+.daily .card-icon{background:  linear-gradient(135deg,  #f97316,  #f59e0b)}
 .rules{text-align:  center}
 .rules h2{font-size:  1rem;font-weight:  600;margin-bottom:  10px}
 .rules p{font-size:  .85rem;color:  #6b7280;line-height:  1.8}
-.video-container {
-  margin:  20px 0;
-  border-radius:  10px;
-  overflow:  hidden;
-  box-shadow:  0 4px 12px rgba(0,  0,  0,  0.1);
-}
-.video-container video {
-  width:  100%;
-  height:  auto;
-  aspect-ratio:  16/9;
-}
+.video-container{margin:  20px 0;border-radius:  10px;overflow:  hidden;box-shadow:  0 4px 12px rgba(0,  0,  0,  0.1)}
+.video-container video{width:  100%;height:  auto;aspect-ratio:  16/9}
 
 #play-screen{display:  none;flex-direction:  column;align-items:  center}
 .play-header{display:  flex;align-items:  center;justify-content:  space-between;width:  100%;max-width:  520px;margin-bottom:  20px}
 .btn-ghost{background:  none;border:  1px solid #e5e7eb;border-radius:  8px;padding:  6px 14px;cursor:  pointer;font-size:  .85rem;display:  flex;align-items:  center;gap:  6px;color:  #374151}
-.btn-ghost: hover{background:  #f3f4f6}
+.btn-ghost:  hover{background:  #f3f4f6}
 .play-title{text-align:  center}
 .play-title h2{font-size:  1.4rem;font-weight:  700}
 .play-title span{font-size:  .8rem;color:  #6b7280}
@@ -55,13 +47,13 @@ canvas{display:  block;border-radius:  10px;box-shadow:  0 4px 20px rgba(0,  0, 
 
 .controls{display:  flex;flex-wrap:  wrap;gap:  10px;justify-content:  center;margin-top:  20px}
 .btn{border:  none;border-radius:  8px;padding:  8px 18px;cursor:  pointer;font-size:  .85rem;font-weight:  500;display:  inline-flex;align-items:  center;gap:  6px;transition:  opacity .15s}
-.btn: disabled{opacity:  .4;cursor:  not-allowed}
+.btn:  disabled{opacity:  .4;cursor:  not-allowed}
 .btn-outline{background:  white;border:  1px solid #e5e7eb;color:  #374151}
-.btn-outline: hover: not(: disabled){background:  #f3f4f6}
+.btn-outline:  hover:  not(:  disabled){background:  #f3f4f6}
 .btn-primary{background:  #4f5fc4;color:  white}
-.btn-primary: hover: not(: disabled){background:  #3d4da8}
+.btn-primary:  hover:  not(:  disabled){background:  #3d4da8}
 .btn-secondary{background:  #e5e7eb;color:  #374151}
-.btn-secondary: hover: not(: disabled){background:  #d1d5db}
+.btn-secondary:  hover:  not(:  disabled){background:  #d1d5db}
 
 .stats{margin-top:  16px;font-size:  .85rem;color:  #6b7280;display:  flex;gap:  20px}
 .stats strong{color:  #1a1d2e}
@@ -70,24 +62,13 @@ canvas{display:  block;border-radius:  10px;box-shadow:  0 4px 20px rgba(0,  0, 
 .toast.error{background:  #dc2626}
 .toast.show{opacity:  1}
 
-.download-btn {
-  margin-top:  20px;
-  background:  #4f5fc4;
-  color:  white;
-  border:  none;
-  border-radius:  8px;
-  padding:  10px 20px;
-  font-size:  1rem;
-  cursor:  pointer;
-  display:  inline-flex;
-  align-items:  center;
-  gap:  8px;
-  transition:  background 0.2s;
-}
+.download-btn{margin-top:  20px;background:  #4f5fc4;color:  white;border:  none;border-radius:  8px;padding:  10px 20px;font-size:  1rem;cursor:  pointer;display:  inline-flex;align-items:  center;gap:  8px;transition:  background 0.2s}
+.download-btn:  hover{background:  #3d4da8}
 
-.download-btn: hover {
-  background:  #3d4da8;
-}
+.daily-info{text-align:  center;margin:  10px 0;font-size:  0.85rem;color:  #6b7280}
+.daily-info strong{color:  #f97316}
+.daily-countdown{text-align:  center;margin:  5px 0 15px;font-size:  0.8rem;color:  #6b7280}
+.daily-countdown strong{color:  #f97316}
 
 @media (max-width:  480px){
 h1{font-size:  2rem}
@@ -107,27 +88,25 @@ h1{font-size:  2rem}
      <div class="card-icon">🟪</div>
      <h3>Play</h3><p>10 × 10 grid • 20-25 clues</p>
    </div>
+   <div class="card daily" onclick="startDailyGame()">
+     <div class="card-icon">📅</div>
+     <h3>Daily Puzzle</h3><p>Unique puzzle every day</p>
+   </div>
  </div>
  <div class="rules">
    <h2>How to Play</h2>
-   <p>
-     Watch the video below to learn how to play Shikaku puzzles.
-   </p>
+   <p>Watch the video below to learn how to play Shikaku puzzles.</p>
    
    <div class="video-container">
      <video controls>
-       <source src="https://res.cloudinary.com/dr47afozw/video/upload/v1778698268/Shikaku_Puzzle_Rules_zvdgaq.mp4" type="video/mp4">
+       <source src="https:  //res.cloudinary.com/dr47afozw/video/upload/v1778698268/Shikaku_Puzzle_Rules_zvdgaq.mp4" type="video/mp4">
        Your browser does not support the video tag.
      </video>
    </div>
    
-   <p>
-     The Gitlab Repo for this is <a href="https://gitlab.com/linewize-sucks/shikaku-unlimited">here</a>
-   </p>
+   <p>The Gitlab Repo for this is <a href="https:  //gitlab.com/linewize-sucks/shikaku-unlimited">here</a></p>
  </div>
- <button class="download-btn" onclick="downloadGame()">
-   📥 Download Shikaku Unlimited
- </button>
+ <button class="download-btn" onclick="downloadGame()">📥 Download Shikaku Unlimited</button>
 </div>
 
 <div id="play-screen" class="screen">
@@ -142,15 +121,15 @@ h1{font-size:  2rem}
  <div id="solved-banner">🎉 Puzzle Solved!</div>
  <canvas id="grid-canvas"></canvas>
  <p class="hint">Drag to draw • Right-click to erase rectangle</p>
+ <div class="daily-info" id="daily-info"></div>
+ <div class="daily-countdown" id="daily-countdown"></div>
  <div class="controls">
    <button class="btn btn-outline" id="btn-undo" onclick="undo()">↩ Undo</button>
-   <button class="btn btn-outline" id="btn-reset" onclick="reset()">↺ Reset</button>
-   <button class="btn btn-primary" id="btn-check" onclick="check()">✓ Check</button>
    <button class="btn btn-secondary" onclick="newPuzzle()">✦ New Puzzle</button>
  </div>
  <div class="stats">
-   <span>Rectangles:  <strong id="stat-rects">0</strong></span>
-   <span>Clues:  <strong id="stat-clues">0</strong></span>
+   <span>Rectangles:   <strong id="stat-rects">0</strong></span>
+   <span>Clues:   <strong id="stat-clues">0</strong></span>
  </div>
 </div>
 
@@ -158,16 +137,21 @@ h1{font-size:  2rem}
 
 <script>
 function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],  a[j]]=[a[j],  a[i]]}return a}
-function generatePartition(r,  c){
+function generatePartition(r,  c,  blockedCells=[]){
   const g=Array.from({length:  r},  ()=>Array(c).fill(-1));
   let id=0;
   const rects=[];
+  
+  blockedCells.forEach(cell=>g[cell.r][cell.c]=-2);
+  
   for(let i=0;i<r;i++)for(let j=0;j<c;j++){
     if(g[i][j]!==-1)continue;
     const maxH=Math.min(r-i,  5),  maxW=Math.min(c-j,  5),  opts=[];
     for(let h=1;h<=maxH;h++)for(let w=1;w<=maxW;w++){
       let free=true;
-      for(let dr=0;dr<h&&free;dr++)for(let dc=0;dc<w&&free;dc++)if(g[i+dr][j+dc]!==-1)free=false;
+      for(let dr=0;dr<h&&free;dr++)for(let dc=0;dc<w&&free;dc++){
+        if(i+dr>=r||j+dc>=c||g[i+dr][j+dc]!==-1)free=false;
+      }
       if(free)opts.push({h,  w})
     }
     if(!opts.length)continue;
@@ -177,30 +161,25 @@ function generatePartition(r,  c){
   }
   return{g,  rects}
 }
-function generatePuzzle(r,  c){
-  let clues={};
-  let validPuzzle = false;
-  
-  // Keep generating until we have 20-25 clues
+
+function generatePuzzle(r,  c,  blockedCells=[]){
+  let clues,  validPuzzle=false;
   while(!validPuzzle){
-    const{rects}=generatePartition(r,  c);
+    const{rects}=generatePartition(r,  c,  blockedCells);
     clues={};
     rects.forEach(rect=>{
       const dr=Math.floor(Math.random()*rect.h),  dc=Math.floor(Math.random()*rect.w);
-      clues[`${rect.r+dr}, ${rect.c+dc}`]=rect.area;
+      clues[`${rect.r+dr},  ${rect.c+dc}`]=rect.area;
     });
-    
-    // Check if we have the right number of clues
-    const clueCount = Object.keys(clues).length;
-    if(clueCount >= 20 && clueCount <= 25){
-      validPuzzle = true;
-    }
+    const clueCount=Object.keys(clues).length;
+    if(clueCount>=20&&clueCount<=25)validPuzzle=true;
   }
-  
-  return{r,  c,  clues}
+  return{r,  c,  clues,  blockedCells}
 }
-function checkSolution(p,  {r,  c,  clues}){
+
+function checkSolution(p,  {r,  c,  clues,  blockedCells=[]}){
   const cov=Array.from({length:  r},  ()=>Array(c).fill(-1));
+  if(blockedCells)blockedCells.forEach(cell=>cov[cell.r][cell.c]=-2);
   for(let i=0;i<p.length;i++){
     const{r1,  c1,  r2,  c2}=p[i];
     for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){
@@ -213,7 +192,7 @@ function checkSolution(p,  {r,  c,  clues}){
     const{r1,  c1,  r2,  c2}=p[i],  area=(r2-r1+1)*(c2-c1+1);
     let cnt=0,  val=0;
     for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){
-      const k=`${x}, ${y}`;
+      const k=`${x},  ${y}`;
       if(clues[k]!==undefined){cnt++;val=clues[k]}
     }
     if(cnt!==1||val!==area)return false
@@ -221,44 +200,102 @@ function checkSolution(p,  {r,  c,  clues}){
   return true
 }
 
-// Function to check if two rectangles overlap
-function rectanglesOverlap(r1,  r2) {
-  return r1.r1 <= r2.r2 && r1.r2 >= r2.r1 && r1.c1 <= r2.c2 && r1.c2 >= r2.c1;
+function rectanglesOverlap(r1,  r2){
+  return r1.r1<=r2.r2&&r1.r2>=r2.r1&&r1.c1<=r2.c2&&r1.c2>=r2.c1;
 }
 
-// Function to check if a new rectangle overlaps with any existing rectangles
-function hasOverlap(newRect,  existingRects) {
-  for (const rect of existingRects) {
-    if (rectanglesOverlap(newRect,  rect)) {
-      return true;
-    }
-  }
+function hasOverlap(newRect,  existingRects){
+  for(const rect of existingRects)if(rectanglesOverlap(newRect,  rect))return true;
   return false;
 }
 
+const japanesePatterns=[
+  [[0,  0,  0,  0,  0],  [0,  0,  0,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  0,  0,  0],  [0,  0,  0,  0,  0]],  
+  [[0,  0,  0,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  0,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  0,  0,  0]],  
+  [[0,  0,  0,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  1,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  0,  0,  0]],  
+  [[1,  1,  1,  1,  1],  [1,  0,  0,  0,  1],  [1,  0,  1,  0,  1],  [1,  0,  0,  0,  1],  [1,  1,  1,  1,  1]],  
+  [[1,  1,  1,  1,  1],  [1,  0,  0,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  0,  0,  1],  [1,  1,  1,  1,  1]],  
+  [[0,  1,  1,  1,  1],  [1,  0,  0,  0,  0],  [1,  1,  1,  1,  1],  [1,  0,  0,  0,  1],  [1,  1,  1,  1,  1]],  
+  [[1,  1,  1,  1,  1],  [0,  0,  0,  1,  0],  [0,  0,  1,  0,  0],  [0,  1,  0,  0,  0],  [1,  0,  0,  0,  0]],  
+  [[0,  1,  1,  1,  0],  [1,  0,  0,  0,  1],  [0,  1,  1,  1,  0],  [1,  0,  0,  0,  1],  [0,  1,  1,  1,  0]],  
+  [[1,  1,  1,  1,  0],  [1,  0,  0,  0,  1],  [1,  1,  1,  1,  1],  [0,  0,  0,  0,  1],  [1,  1,  1,  1,  1]],  
+  [[0,  0,  1,  0,  0],  [0,  0,  1,  0,  0],  [1,  1,  1,  1,  1],  [0,  0,  1,  0,  0],  [0,  0,  1,  0,  0]]
+];
+
+function getPSTDate(){
+  const now=new Date();
+  const pstOffset=-8*60;
+  const utc=now.getTime()+(now.getTimezoneOffset()*60000);
+  return new Date(utc+(pstOffset*60000));
+}
+
+function getDailyPuzzleKey(){
+  const pstDate=getPSTDate();
+  const year=pstDate.getFullYear();
+  const month=String(pstDate.getMonth()+1).padStart(2,  '0');
+  const day=String(pstDate.getDate()).padStart(2,  '0');
+  return `${year}-${month}-${day}`;
+}
+
+function generateDailyPuzzle(r,  c,  dateKey){
+  let seed=0;
+  for(let i=0;i<dateKey.length;i++)seed=(seed*31+dateKey.charCodeAt(i))%1000000;
+  
+  function seededRandom(){
+    seed=(seed*1664525+1013904223)%Math.pow(2,  32);
+    return seed/Math.pow(2,  32);
+  }
+  
+  const originalRandom=Math.random;
+  Math.random=seededRandom;
+  
+  const patternIndex=Math.floor(seededRandom()*japanesePatterns.length);
+  const pattern=japanesePatterns[patternIndex];
+  const blockedCells=[];
+  const startRow=Math.floor((r-pattern.length)/2);
+  const startCol=Math.floor((c-pattern[0].length)/2);
+  
+  for(let i=0;i<pattern.length;i++)
+    for(let j=0;j<pattern[i].length;j++)
+      if(pattern[i][j]===1)blockedCells.push({r:  startRow+i,  c:  startCol+j});
+  
+  const puzzle=generatePuzzle(r,  c,  blockedCells);
+  Math.random=originalRandom;
+  
+  return{...puzzle,  dateKey,  characterIndex:  patternIndex};
+}
+
 const COLORS=[
-['rgba(147,  197,  23,  .65)',  '#3b82f6'],    ['rgba(110,  231,  183,  .65)',  '#10b981'],    ['rgba(253,  211,  77,  .65)',  '#f59e0b'],          
-['rgba(252,  165,  165,  .65)',  '#ef4444'],    ['rgba(196,  181,  253,  .65)',  '#8b5cf6'],    ['rgba(103,  232,  249,  .65)',  '#06b6d4'],          
-['rgba(253,  186,  116,  .65)',  '#f97316'],    ['rgba(249,  168,  212,  .65)',  '#ec4899'],    ['rgba(153,  246,  228,  .65)',  '#14b8a6'],          
-['rgba(165,  180,  252,  .65)',  '#6366f1'],    ['rgba(187,  247,  208,  .65)',  '#22c55e'],    ['rgba(240,  171,  252,  .65)',  '#d946ef']
+['rgba(147,  197,  23,  .65)',  '#3b82f6'],  ['rgba(110,  231,  183,  .65)',  '#10b981'],  ['rgba(253,  211,  77,  .65)',  '#f59e0b'],  
+['rgba(252,  165,  165,  .65)',  '#ef4444'],  ['rgba(196,  181,  253,  .65)',  '#8b5cf6'],  ['rgba(103,  232,  249,  .65)',  '#06b6d4'],  
+['rgba(253,  186,  116,  .65)',  '#f97316'],  ['rgba(249,  168,  212,  .65)',  '#ec4899'],  ['rgba(153,  246,  228,  .65)',  '#14b8a6'],  
+['rgba(165,  180,  252,  .65)',  '#6366f1'],  ['rgba(187,  247,  208,  .65)',  '#22c55e'],  ['rgba(240,  171,  252,  .65)',  '#d946ef']
 ];
 
 let puzzle=null,  userRects=[],  moveHistory=[],  solved=false,  dragStart=null,  dragEnd=null,  cellSize=48;
-let dragThreshold = 5;
-let isDragging = false;
+let dragThreshold=5,  isDragging=false,  countdownInterval=null;
 
 const canvas=document.getElementById('grid-canvas'),  ctx=canvas.getContext('2d');
 
 function draw(){
  if(!puzzle)return;
- const{r,  c,  clues}=puzzle;
- canvas.width = c * cellSize;
- canvas.height = r * cellSize;
+ const{r,  c,  clues,  blockedCells=[]}=puzzle;
+ canvas.width=c*cellSize;
+ canvas.height=r*cellSize;
  ctx.clearRect(0,  0,  canvas.width,  canvas.height);
  ctx.fillStyle='#fff';
  ctx.beginPath();
  ctx.roundRect(0,  0,  canvas.width,  canvas.height,  10);
  ctx.fill();
+ 
+ if(blockedCells){
+   ctx.fillStyle='rgba(156,  163,  175,  0.5)';
+   blockedCells.forEach(cell=>{
+     const x=cell.c*cellSize,  y=cell.r*cellSize;
+     ctx.fillRect(x,  y,  cellSize,  cellSize);
+   });
+ }
+ 
  userRects.forEach(rect=>{
    const[fill,  stroke]=COLORS[rect.color%COLORS.length];
    ctx.fillStyle=fill;
@@ -272,17 +309,18 @@ function draw(){
  });
  if(dragStart&&dragEnd&&isDragging){
    const r1=Math.min(dragStart.r,  dragEnd.r),  c1=Math.min(dragStart.c,  dragEnd.c),  r2=Math.max(dragStart.r,  dragEnd.r),  c2=Math.max(dragStart.c,  dragEnd.c);
+   const newRect={r1,  c1,  r2,  c2};
+   const wouldOverlap=hasOverlap(newRect,  userRects);
+   let blockedOverlap=false;
+   if(puzzle.blockedCells)
+     for(const cell of puzzle.blockedCells)
+       if(cell.r>=r1&&cell.r<=r2&&cell.c>=c1&&cell.c<=c2){blockedOverlap=true;break}
    
-   // Check if the new rectangle would overlap with existing ones
-   const newRect = {r1,  c1,  r2,  c2};
-   const wouldOverlap = hasOverlap(newRect,  userRects);
-   
-   // Use different colors based on overlap status
-   if (wouldOverlap) {
-     ctx.fillStyle='rgba(239,  68,  68,  .25)';  // Red for overlap
+   if(wouldOverlap||blockedOverlap){
+     ctx.fillStyle='rgba(239,  68,  68,  .25)';
      ctx.strokeStyle='rgba(239,  68,  68,  .8)';
-   } else {
-     ctx.fillStyle='rgba(79,  95,  196,  .18)';  // Blue for valid
+   }else{
+     ctx.fillStyle='rgba(79,  95,  196,  .18)';
      ctx.strokeStyle='rgba(79,  95,  196,  .6)';
    }
    
@@ -301,7 +339,7 @@ function draw(){
  ctx.textAlign='center';
  ctx.textBaseline='middle';
  Object.entries(clues).forEach(([k,  v])=>{
-   const[r,  c]=k.split(', ').map(Number);
+   const[r,  c]=k.split(',  ').map(Number);
    ctx.fillStyle='rgba(0,  0,  0,  .85)';
    ctx.fillText(v,  c*cellSize+cellSize/2,  r*cellSize+cellSize/2);
  });
@@ -312,8 +350,14 @@ function updateStats(){
  document.getElementById('stat-rects').textContent=userRects.length;
  document.getElementById('stat-clues').textContent=puzzle?Object.keys(puzzle.clues).length:  0;
  document.getElementById('btn-undo').disabled=moveHistory.length===0||solved;
- document.getElementById('btn-reset').disabled=solved;
- document.getElementById('btn-check').disabled=solved;
+ 
+ // Hide reset button for daily puzzles
+ const resetButton = document.querySelector('.btn-secondary');
+ if (puzzle && puzzle.isDaily) {
+   resetButton.style.display = 'none';
+ } else {
+   resetButton.style.display = 'inline-flex';
+ }
 }
 
 function getCell(x,  y){
@@ -323,43 +367,91 @@ function getCell(x,  y){
  return r>=0&&r<puzzle.r&&c>=0&&c<puzzle.c?{r,  c}:  null;
 }
 
-// Mouse event handlers
-canvas.addEventListener('mousedown',  e=>{if(solved||e.button!==0)return;e.preventDefault();const c=getCell(e.clientX,  e.clientY);if(c){dragStart=c;dragEnd=c;isDragging=false;draw()}});
-canvas.addEventListener('mousemove',  e=>{if(!dragStart||solved)return;const c=getCell(e.clientX,  e.clientY);if(c){dragEnd=c;
-  const dx = Math.abs(dragEnd.c - dragStart.c);
-  const dy = Math.abs(dragEnd.r - dragStart.r);
-  if(dx > 0 || dy > 0) isDragging = true;
-  draw()}});
-canvas.addEventListener('mouseup',  e=>{if(e.button!==0)return;if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;return;}
-  // Only create rectangle if dragging occurred
-  if(isDragging){
-    commitRect();
-  } else if(dragStart && dragEnd) {
-    // Handle click (1x1 rectangle)
-    commitRect();
+function isBlockedCell(r,  c){
+  if(!puzzle.blockedCells)return false;
+  return puzzle.blockedCells.some(cell=>cell.r===r&&cell.c===c);
+}
+
+canvas.addEventListener('mousedown',  e=>{
+  if(solved||e.button!==0)return;
+  e.preventDefault();
+  const c=getCell(e.clientX,  e.clientY);
+  if(c&&!isBlockedCell(c.r,  c.c)){
+    dragStart=c;
+    dragEnd=c;
+    isDragging=false;
+    draw();
   }
+});
+canvas.addEventListener('mousemove',  e=>{
+  if(!dragStart||solved)return;
+  const c=getCell(e.clientX,  e.clientY);
+  if(c){
+    dragEnd=c;
+    const dx=Math.abs(dragEnd.c-dragStart.c);
+    const dy=Math.abs(dragEnd.r-dragStart.r);
+    if(dx>0||dy>0)isDragging=true;
+    draw();
+  }
+});
+canvas.addEventListener('mouseup',  e=>{
+  if(e.button!==0)return;
+  if(!dragStart||!dragEnd||solved){
+    dragStart=dragEnd=null;
+    return;
+  }
+  if(isDragging)commitRect();
+  else if(dragStart&&dragEnd)commitRect();
   dragStart=dragEnd=null;
   isDragging=false;
   draw();
 });
 canvas.addEventListener('mouseleave',  ()=>{if(dragStart){dragStart=dragEnd=null;isDragging=false;draw()}});
-canvas.addEventListener('contextmenu',  e=>{e.preventDefault();if(solved)return;const c=getCell(e.clientX,  e.clientY);if(!c)return;const n=userRects.filter(r=>!(c.r>=r.r1&&c.r<=r.r2&&c.c>=r.c1&&c.c<=r.c2));if(n.length!==userRects.length){moveHistory.push([...userRects]);userRects=n;draw()}});
-
-// Touch event handlers
-canvas.addEventListener('touchstart',  e=>{if(solved)return;e.preventDefault();const t=e.touches[0],  c=getCell(t.clientX,  t.clientY);if(c){dragStart=c;dragEnd=c;isDragging=false;draw()}},  {passive:  false});
-canvas.addEventListener('touchmove',  e=>{if(!dragStart||solved)return;e.preventDefault();const t=e.touches[0],  c=getCell(t.clientX,  t.clientY);if(c){dragEnd=c;
-  const dx = Math.abs(dragEnd.c - dragStart.c);
-  const dy = Math.abs(dragEnd.r - dragStart.r);
-  if(dx > 0 || dy > 0) isDragging = true;
-  draw()}},  {passive:  false});
-canvas.addEventListener('touchend',  e=>{e.preventDefault();if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;isDragging=false;return;}
-  // Only create rectangle if dragging occurred
-  if(isDragging){
-    commitRect();
-  } else if(dragStart && dragEnd) {
-    // Handle tap (1x1 rectangle)
-    commitRect();
+canvas.addEventListener('contextmenu',  e=>{
+  e.preventDefault();
+  if(solved)return;
+  const c=getCell(e.clientX,  e.clientY);
+  if(!c)return;
+  const n=userRects.filter(r=>!(c.r>=r.r1&&c.r<=r.r2&&c.c>=r.c1&&c.c<=r.c2));
+  if(n.length!==userRects.length){
+    moveHistory.push([...userRects]);
+    userRects=n;
+    draw();
   }
+});
+
+canvas.addEventListener('touchstart',  e=>{
+  if(solved)return;
+  e.preventDefault();
+  const t=e.touches[0],  c=getCell(t.clientX,  t.clientY);
+  if(c&&!isBlockedCell(c.r,  c.c)){
+    dragStart=c;
+    dragEnd=c;
+    isDragging=false;
+    draw();
+  }
+},  {passive:  false});
+canvas.addEventListener('touchmove',  e=>{
+  if(!dragStart||solved)return;
+  e.preventDefault();
+  const t=e.touches[0],  c=getCell(t.clientX,  t.clientY);
+  if(c){
+    dragEnd=c;
+    const dx=Math.abs(dragEnd.c-dragStart.c);
+    const dy=Math.abs(dragEnd.r-dragStart.r);
+    if(dx>0||dy>0)isDragging=true;
+    draw();
+  }
+},  {passive:  false});
+canvas.addEventListener('touchend',  e=>{
+  e.preventDefault();
+  if(!dragStart||!dragEnd||solved){
+    dragStart=dragEnd=null;
+    isDragging=false;
+    return;
+  }
+  if(isDragging)commitRect();
+  else if(dragStart&&dragEnd)commitRect();
   dragStart=dragEnd=null;
   isDragging=false;
   draw();
@@ -368,11 +460,19 @@ canvas.addEventListener('touchend',  e=>{e.preventDefault();if(!dragStart||!drag
 function commitRect(){
  const r1=Math.min(dragStart.r,  dragEnd.r),  c1=Math.min(dragStart.c,  dragEnd.c),  r2=Math.max(dragStart.r,  dragEnd.r),  c2=Math.max(dragStart.c,  dragEnd.c);
  
- // Create the new rectangle
- const newRect = {r1,  c1,  r2,  c2,  color:  userRects.length};
+ if(puzzle.blockedCells)
+   for(let r=r1;r<=r2;r++)
+     for(let c=c1;c<=c2;c++)
+       if(isBlockedCell(r,  c)){
+         showToast('Cannot place rectangle over blocked cells!',  true);
+         dragStart=dragEnd=null;
+         isDragging=false;
+         draw();
+         return;
+       }
  
- // Check for overlap with existing rectangles
- if (hasOverlap(newRect,  userRects)) {
+ const newRect={r1,  c1,  r2,  c2,  color:  userRects.length};
+ if(hasOverlap(newRect,  userRects)){
    showToast('Rectangles cannot overlap!',  true);
    dragStart=dragEnd=null;
    isDragging=false;
@@ -385,12 +485,29 @@ function commitRect(){
  dragStart=dragEnd=null;
  isDragging=false;
  draw();
+ 
+ // Auto-check solution after each move
+ if(checkSolution(userRects,  puzzle)){
+   solved=true;
+   document.getElementById('solved-banner').classList.add('show');
+   showToast('🎉 Puzzle solved!',  false);
+   draw();
+ }
 }
 
 function undo(){if(!moveHistory.length)return;userRects=moveHistory.pop();draw()}
 function reset(){moveHistory.push([...userRects]);userRects=[];draw()}
-function check(){if(checkSolution(userRects,  puzzle)){solved=true;document.getElementById('solved-banner').classList.add('show');showToast('🎉 Puzzle solved!',  false);draw()}else{showToast('Not quite right — keep trying!',  true)}}
-function newPuzzle(){puzzle=generatePuzzle(puzzle.r,  puzzle.c);userRects=[];moveHistory=[];solved=false;document.getElementById('solved-banner').classList.remove('show');draw()}
+function newPuzzle(){
+  if(puzzle&&puzzle.isDaily)startDailyGame();
+  else{
+    puzzle=generatePuzzle(puzzle.r,  puzzle.c);
+    userRects=[];
+    moveHistory=[];
+    solved=false;
+    document.getElementById('solved-banner').classList.remove('show');
+    draw();
+  }
+}
 function goHome(){document.getElementById('play-screen').style.display='none';document.getElementById('home-screen').style.display='flex'}
 
 function startGame(r,  c,  d){
@@ -403,10 +520,75 @@ function startGame(r,  c,  d){
  moveHistory=[];
  solved=false;
  document.getElementById('play-info').textContent=`${d} • ${r}×${c}`;
+ document.getElementById('daily-info').textContent='';
+ document.getElementById('daily-countdown').textContent='';
+ clearInterval(countdownInterval);
  document.getElementById('solved-banner').classList.remove('show');
  document.getElementById('home-screen').style.display='none';
  document.getElementById('play-screen').style.display='flex';
  draw();
+}
+
+function startDailyGame(){
+  const r=10,  c=10;
+  const maxSize=Math.min(480,  window.innerWidth-48);
+  cellSize=Math.floor(maxSize/Math.max(r,  c));
+  canvas.width=cellSize*c;
+  canvas.height=cellSize*r;
+  
+  const dateKey=getDailyPuzzleKey();
+  puzzle=generateDailyPuzzle(r,  c,  dateKey);
+  puzzle.isDaily=true;
+  
+  userRects=[];
+  moveHistory=[];
+  solved=false;
+  document.getElementById('play-info').textContent=`Daily • ${r}×${c}`;
+  
+  const pstDate=getPSTDate();
+  const options={weekday:  'long',  year:  'numeric',  month:  'long',  day:  'numeric'};
+  const dateString=pstDate.toLocaleDateString('en-US',  options);
+  document.getElementById('daily-info').innerHTML=`Puzzle for <strong>${dateString}</strong> (PST)`;
+  
+  startCountdown();
+  
+  document.getElementById('solved-banner').classList.remove('show');
+  document.getElementById('home-screen').style.display='none';
+  document.getElementById('play-screen').style.display='flex';
+  draw();
+}
+
+function getTimeUntilNextPSTMidnight(){
+  const now=new Date();
+  const pstOffset=-8*60;
+  const utc=now.getTime()+(now.getTimezoneOffset()*60000);
+  const pstTime=new Date(utc+(pstOffset*60000));
+  
+  const nextMidnight=new Date(pstTime);
+  nextMidnight.setHours(24,  0,  0,  0);
+  
+  const diff=nextMidnight.getTime()-pstTime.getTime();
+  const hours=Math.floor(diff/(1000*60*60));
+  const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+  const seconds=Math.floor((diff%(1000*60))/1000);
+  
+  return{hours,  minutes,  seconds,  total:  diff};
+}
+
+function startCountdown(){
+  if(countdownInterval)clearInterval(countdownInterval);
+  updateCountdown();
+  countdownInterval=setInterval(updateCountdown,  1000);
+}
+
+function updateCountdown(){
+  const{hours,  minutes,  seconds}=getTimeUntilNextPSTMidnight();
+  const timeString=`${hours.toString().padStart(2,  '0')}:   ${minutes.toString().padStart(2,  '0')}:   ${seconds.toString().padStart(2,  '0')}`;
+  document.getElementById('daily-countdown').innerHTML=`Next puzzle in:   <strong>${timeString}</strong>`;
+  if(hours===0&&minutes===0&&seconds===0){
+    clearInterval(countdownInterval);
+    startDailyGame();
+  }
 }
 
 let toastTimer;
@@ -418,20 +600,19 @@ function showToast(msg,  isError){
  toastTimer=setTimeout(()=>t.classList.remove('show'),  2800);
 }
 
-// Download functionality
-function downloadGame() {
-  const htmlContent = document.documentElement.outerHTML;
-  const blob = new Blob([htmlContent],  {type:  'text/html'});
-  const url = URL.createObjectURL(blob);
+function downloadGame(){
+  const htmlContent=document.documentElement.outerHTML;
+  const blob=new Blob([htmlContent],  {type:  'text/html'});
+  const url=URL.createObjectURL(blob);
   
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'shikaku-unlimited.html';
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='shikaku-unlimited.html';
   
   document.body.appendChild(a);
   a.click();
   
-  setTimeout(() => {
+  setTimeout(()=>{
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
   },  100);
@@ -454,6 +635,11 @@ if(!CanvasRenderingContext2D.prototype.roundRect){
    this.closePath();
  };
 }
+
+window.addEventListener('load',  ()=>{
+  if(document.getElementById('play-screen').style.display!=='none'&&puzzle&&puzzle.isDaily)
+    startCountdown();
+});
 </script>
 </body>
 </html>
