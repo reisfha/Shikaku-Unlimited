@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shikaku Unlimited</title>
-<link rel="icon" type="image/x-icon" href="https://gitlab.com/uploads/-/system/project/avatar/81798962/shikaku.jpg">
+<title>Shikaku Unlimited - Daily Levels</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <style>
-*, : : before, : : after{box-sizing: border-box;margin: 0;padding: 0}
+*, ::before, ::after{box-sizing: border-box;margin: 0;padding: 0}
 body{font-family: 'Segoe UI', system-ui, sans-serif;background: #f0f2f8;color: #1a1d2e;min-height: 100vh;display: flex;flex-direction: column;align-items: center;padding: 24px 16px}
 h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
 .subtitle{color: #6b7280;font-size: .95rem;margin-bottom: 24px}
@@ -18,7 +18,7 @@ h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
 .desc{color: #6b7280;max-width: 360px;line-height: 1.6;margin: 0 auto}
 .cards{display: grid;grid-template-columns: 1fr;gap: 14px;width: 100%;margin-bottom: 32px}
 .card{background: white;border: 1px solid #e5e7eb;border-radius: 14px;padding: 20px 14px;cursor: pointer;transition: all .2s;text-align: left;position: relative;overflow: hidden}
-.card: hover{transform: translateY(-3px);box-shadow: 0 8px 24px rgba(0, 0, 0, .1)}
+.card:hover{transform: translateY(-3px);box-shadow: 0 8px 24px rgba(0, 0, 0, .1)}
 .card-icon{width: 44px;height: 44px;border-radius: 10px;display: flex;align-items: center;justify-content: center;font-size: 1.3rem;margin-bottom: 12px}
 .card h3{font-size: 1.05rem;font-weight: 600;margin-bottom: 2px}
 .card p{font-size: .8rem;color: #6b7280}
@@ -33,7 +33,7 @@ h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
 #play-screen{display: none;flex-direction: column;align-items: center}
 .play-header{display: flex;align-items: center;justify-content: space-between;width: 100%;max-width: 520px;margin-bottom: 20px}
 .btn-ghost{background: none;border: 1px solid #e5e7eb;border-radius: 8px;padding: 6px 14px;cursor: pointer;font-size: .85rem;display: flex;align-items: center;gap: 6px;color: #374151}
-.btn-ghost: hover{background: #f3f4f6}
+.btn-ghost:hover{background: #f3f4f6}
 .play-title{text-align: center}
 .play-title h2{font-size: 1.4rem;font-weight: 700}
 .play-title span{font-size: .8rem;color: #6b7280}
@@ -47,13 +47,13 @@ canvas{display: block;border-radius: 10px;box-shadow: 0 4px 20px rgba(0, 0, 0, .
 
 .controls{display: flex;flex-wrap: wrap;gap: 10px;justify-content: center;margin-top: 20px}
 .btn{border: none;border-radius: 8px;padding: 8px 18px;cursor: pointer;font-size: .85rem;font-weight: 500;display: inline-flex;align-items: center;gap: 6px;transition: opacity .15s}
-.btn: disabled{opacity: .4;cursor: not-allowed}
+.btn:disabled{opacity: .4;cursor: not-allowed}
 .btn-outline{background: white;border: 1px solid #e5e7eb;color: #374151}
-.btn-outline: hover: not(: disabled){background: #f3f4f6}
+.btn-outline:hover:not(:disabled){background: #f3f4f6}
 .btn-primary{background: #4f5fc4;color: white}
-.btn-primary: hover: not(: disabled){background: #3d4da8}
+.btn-primary:hover:not(:disabled){background: #3d4da8}
 .btn-secondary{background: #e5e7eb;color: #374151}
-.btn-secondary: hover: not(: disabled){background: #d1d5db}
+.btn-secondary:hover:not(:disabled){background: #d1d5db}
 
 .stats{margin-top: 16px;font-size: .85rem;color: #6b7280;display: flex;gap: 20px}
 .stats strong{color: #1a1d2e}
@@ -63,7 +63,7 @@ canvas{display: block;border-radius: 10px;box-shadow: 0 4px 20px rgba(0, 0, 0, .
 .toast.show{opacity: 1}
 
 .download-btn{margin-top: 20px;background: #4f5fc4;color: white;border: none;border-radius: 8px;padding: 10px 20px;font-size: 1rem;cursor: pointer;display: inline-flex;align-items: center;gap: 8px;transition: background 0.2s}
-.download-btn: hover{background: #3d4da8}
+.download-btn:hover{background: #3d4da8}
 
 .daily-info{text-align: center;margin: 10px 0;font-size: 0.85rem;color: #6b7280}
 .daily-info strong{color: #f97316}
@@ -210,15 +210,15 @@ function hasOverlap(newRect, existingRects){
 }
 
 const japanesePatterns=[
-  [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], 
-  [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]], 
-  [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 1, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]], 
-  [[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 0, 1, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1]], 
-  [[1, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1]], 
-  [[0, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1]], 
-  [[1, 1, 1, 1, 1], [0, 0, 0, 1, 0], [0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [1, 0, 0, 0, 0]], 
-  [[0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [0, 1, 1, 1, 0]], 
-  [[1, 1, 1, 1, 0], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1]], 
+  [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]],  
+  [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]],  
+  [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 1, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]],  
+  [[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 0, 1, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1]],  
+  [[1, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1]],  
+  [[0, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1]],  
+  [[1, 1, 1, 1, 1], [0, 0, 0, 1, 0], [0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [1, 0, 0, 0, 0]],  
+  [[0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [0, 1, 1, 1, 0]],  
+  [[1, 1, 1, 1, 0], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1]],  
   [[0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [1, 1, 1, 1, 1], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0]]
 ];
 
@@ -237,20 +237,32 @@ function getDailyPuzzleKey(){
   return `${year}-${month}-${day}`;
 }
 
+// Fixed seeded random number generator
 function generateDailyPuzzle(r, c, dateKey){
+  // Create a better seed from the date key
   let seed=0;
   for(let i=0;i<dateKey.length;i++)seed=(seed*31+dateKey.charCodeAt(i))%1000000;
   
+  // Mulberry32 seeded random number generator
   function seededRandom(){
-    seed=(seed*1664525+1013904223)%Math.pow(2, 32);
-    return seed/Math.pow(2, 32);
+    seed|=0; seed=seed+0x6D2B79F5|0;
+    var t=seed^seed>>>15; t=t+Math.imul(t, 0x1b35)|0;
+    t=t^t>>>13; t=Math.imul(t, 0x1966ca5)|0;
+    t=t^t>>>16;
+    return (t>>>0)/4294967296;
   }
   
+  // Save original Math.random
   const originalRandom=Math.random;
+  
+  // Temporarily replace Math.random with our seeded version
   Math.random=seededRandom;
   
+  // Generate a unique pattern index based on the seed
   const patternIndex=Math.floor(seededRandom()*japanesePatterns.length);
   const pattern=japanesePatterns[patternIndex];
+  
+  // Calculate blocked cells based on the pattern
   const blockedCells=[];
   const startRow=Math.floor((r-pattern.length)/2);
   const startCol=Math.floor((c-pattern[0].length)/2);
@@ -259,16 +271,19 @@ function generateDailyPuzzle(r, c, dateKey){
     for(let j=0;j<pattern[i].length;j++)
       if(pattern[i][j]===1)blockedCells.push({r: startRow+i, c: startCol+j});
   
+  // Generate the puzzle with blocked cells
   const puzzle=generatePuzzle(r, c, blockedCells);
+  
+  // Restore original Math.random
   Math.random=originalRandom;
   
   return{...puzzle, dateKey, characterIndex: patternIndex};
 }
 
 const COLORS=[
-['rgba(147, 197, 23, .65)', '#3b82f6'], ['rgba(110, 231, 183, .65)', '#10b981'], ['rgba(253, 211, 77, .65)', '#f59e0b'], 
-['rgba(252, 165, 165, .65)', '#ef4444'], ['rgba(196, 181, 253, .65)', '#8b5cf6'], ['rgba(103, 232, 249, .65)', '#06b6d4'], 
-['rgba(253, 186, 116, .65)', '#f97316'], ['rgba(249, 168, 212, .65)', '#ec4899'], ['rgba(153, 246, 228, .65)', '#14b8a6'], 
+['rgba(147, 197, 23, .65)', '#3b82f6'], ['rgba(110, 231, 183, .65)', '#10b981'], ['rgba(253, 211, 77, .65)', '#f59e0b'],  
+['rgba(252, 165, 165, .65)', '#ef4444'], ['rgba(196, 181, 253, .65)', '#8b5cf6'], ['rgba(103, 232, 249, .65)', '#06b6d4'],  
+['rgba(253, 186, 116, .65)', '#f97316'], ['rgba(249, 168, 212, .65)', '#ec4899'], ['rgba(153, 246, 228, .65)', '#14b8a6'],  
 ['rgba(165, 180, 252, .65)', '#6366f1'], ['rgba(187, 247, 208, .65)', '#22c55e'], ['rgba(240, 171, 252, .65)', '#d946ef']
 ];
 
