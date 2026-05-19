@@ -2,79 +2,124 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shikaku Unlimited</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <style>
-*,::before,::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;color:#1a1d2e;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
-h1{font-size:2.5rem;font-weight:700;letter-spacing:-1px;margin-bottom:4px}
-.subtitle{color:#6b7280;font-size:.95rem;margin-bottom:24px}
-.screen{width:100%;max-width:520px}
-#home-screen{display:flex;flex-direction:column;align-items:center;width:100%}
-.hero{text-align:center;margin-bottom:32px;width:100%}
-.badge{display:inline-flex;align-items:center;gap:6px;background:#e8eaf8;color:#4f5fc4;border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:600;margin-bottom:16px}
-.desc{color:#6b7280;max-width:360px;line-height:1.6;margin:0 auto 32px}
-.cards{display:flex;gap:14px;width:100%;margin-bottom:32px;justify-content:center}
-.card{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:20px 14px;cursor:pointer;transition:all .2s;text-align:left;position:relative;overflow:hidden;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
-.card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:12px}
-.card h3{font-size:1.05rem;font-weight:600;margin-bottom:2px}
-.card p{font-size:.8rem;color:#6b7280}
-.challenge .card-icon{background:linear-gradient(135deg,#a78bfa,#ec4899)}
-.daily .card-icon{background:linear-gradient(135deg,#f97316,#f59e0b)}
-.rules{text-align:center;width:100%}
-.rules h2{font-size:1rem;font-weight:600;margin-bottom:10px}
-.rules p{font-size:.85rem;color:#6b7280;line-height:1.8}
-.video-container{margin:20px 0;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
-.video-container video{width:100%;height:auto;aspect-ratio:16/9}
-#play-screen{display:none;flex-direction:column;align-items:center}
-.play-header{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;margin-bottom:20px}
-.btn-ghost{background:none;border:1px solid #e5e7eb;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px;color:#374151}
-.btn-ghost:hover{background:#f3f4f6}
-.play-title{text-align:center}
-.play-title h2{font-size:1.4rem;font-weight:700}
-.play-title span{font-size:.8rem;color:#6b7280}
-.spacer{width:80px}
-#solved-banner{display:none;align-items:center;gap:10px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 20px;margin-bottom:16px;color:#065f46;font-weight:600}
-#solved-banner.show{display:flex}
-canvas{display:block;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);cursor:crosshair;touch-action:none}
-.hint{font-size:.78rem;color:#9ca3af;margin-top:8px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.btn{border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn-outline{background:white;border:1px solid #e5e7eb;color:#374151}
-.btn-outline:hover:not(:disabled){background:#f3f4f6}
-.btn-primary{background:#4f5fc4;color:white}
-.btn-primary:hover:not(:disabled){background:#3d4da8}
-.btn-secondary{background:#e5e7eb;color:#374151}
-.btn-secondary:hover:not(:disabled){background:#d1d5db}
-.stats{margin-top:16px;font-size:.85rem;color:#6b7280;display:flex;gap:20px}
-.stats strong{color:#1a1d2e}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1d2e;color:white;padding:10px 20px;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;white-space:nowrap}
-.toast.error{background:#dc2626}
-.toast.show{opacity:1}
-.download-btn{margin-top:20px;background:#4f5fc4;color:white;border:none;border-radius:8px;padding:10px 20px;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s;width:100%;justify-content:center}
-.download-btn:hover{background:#3d4da8}
-.daily-info{text-align:center;margin:10px 0;font-size:0.85rem;color:#6b7280}
-.daily-info strong{color:#f97316}
-.daily-countdown{text-align:center;margin:5px 0 15px;font-size:0.8rem;color:#6b7280}
-.daily-countdown strong{color:#f97316}
-.share-sheet{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;justify-content:center;align-items:center;z-index:1000}
-.share-content{background:white;border-radius:12px;padding:24px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto}
-.share-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.share-header h2{margin:0;font-size:1.5rem}
-.close-share{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#6b7280}
-.share-options{display:flex;flex-direction:column;gap:16px}
-.share-option{margin-bottom:16px}
-.share-option h3{margin-bottom:8px;font-size:1rem;color:#1a1d2e}
-.share-option p{font-size:.85rem;color:#6b7280;margin-bottom:8px}
-.code-container{background:#f3f4f6;border-radius:8px;padding:12px;font-family:monospace;font-size:.8rem;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
-.copy-btn{background:#4f5fc4;color:white;border:none;border-radius:6px;padding:8px 12px;font-size:.85rem;cursor:pointer;margin-top:8px;width:100%}
-.copy-btn:hover{background:#3d4da8}
-.copy-btn.copied{background:#10b981}
-@media (max-width:480px){h1{font-size:2rem}.cards{flex-direction:column;width:100%;gap:12px}.card{width:100%;flex:0 0 auto;margin-left:0;margin-right:0}.download-btn,.btn-outline{width:100%}body{padding:24px 12px}.screen{width:100%;max-width:none;padding:0 4px}#home-screen{width:100%;padding:0 4px}.hero{padding:0 8px}.cards{padding:0 8px}.rules{padding:0 8px}}
-@media (min-width:481px){.cards{flex-direction:row}.screen{max-width:520px}}
+*, ::before, ::after{box-sizing: border-box;margin: 0;padding: 0}
+body{font-family: 'Segoe UI', system-ui, sans-serif;background: #f0f2f8;color: #1a1d2e;min-height: 100vh;display: flex;flex-direction: column;align-items: center;padding: 24px 16px}
+h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
+.subtitle{color: #6b7280;font-size: .95rem;margin-bottom: 24px}
+.screen{width: 100%;max-width: 520px}
+#home-screen{display: flex;flex-direction: column;align-items: center;width: 100%}
+.hero{text-align: center;margin-bottom: 32px;width: 100%}
+.badge{display: inline-flex;align-items: center;gap: 6px;background: #e8eaf8;color: #4f5fc4;border-radius: 999px;padding: 4px 14px;font-size: .8rem;font-weight: 600;margin-bottom: 16px}
+.desc{color: #6b7280;max-width: 360px;line-height: 1.6;margin: 0 auto 32px}
+.cards{display: flex;gap: 14px;width: 100%;margin-bottom: 32px;justify-content: center}
+.card{background: white;border: 1px solid #e5e7eb;border-radius: 14px;padding: 20px 14px;cursor: pointer;transition: all .2s;text-align: left;position: relative;overflow: hidden;flex: 1;min-width: 0;display: flex;flex-direction: column;align-items: center;text-align: center}
+.card:hover{transform: translateY(-3px);box-shadow: 0 8px 24px rgba(0, 0, 0, .1)}
+.card-icon{width: 44px;height: 44px;border-radius: 10px;display: flex;align-items: center;justify-content: center;font-size: 1.3rem;margin-bottom: 12px}
+.card h3{font-size: 1.05rem;font-weight: 600;margin-bottom: 2px}
+.card p{font-size: .8rem;color: #6b7280}
+.challenge .card-icon{background: linear-gradient(135deg, #a78bfa, #ec4899)}
+.daily .card-icon{background: linear-gradient(135deg, #f97316, #f59e0b)}
+.rules{text-align: center;width: 100%}
+.rules h2{font-size: 1rem;font-weight: 600;margin-bottom: 10px}
+.rules p{font-size: .85rem;color: #6b7280;line-height: 1.8}
+.video-container{margin: 20px 0;border-radius: 10px;overflow: hidden;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)}
+.video-container video{width: 100%;height: auto;aspect-ratio: 16/9}
+#play-screen{display: none;flex-direction: column;align-items: center}
+.play-header{display: flex;align-items: center;justify-content: space-between;width: 100%;max-width: 520px;margin-bottom: 20px}
+.btn-ghost{background: none;border: 1px solid #e5e7eb;border-radius: 8px;padding: 6px 14px;cursor: pointer;font-size: .85rem;display: flex;align-items: center;gap: 6px;color: #374151}
+.btn-ghost:hover{background: #f3f4f6}
+.play-title{text-align: center}
+.play-title h2{font-size: 1.4rem;font-weight: 700}
+.play-title span{font-size: .8rem;color: #6b7280}
+.spacer{width: 80px}
+#solved-banner{display: none;align-items: center;gap: 10px;background: #ecfdf5;border: 1px solid #a7f3d0;border-radius: 12px;padding: 10px 20px;margin-bottom: 16px;color: #065f46;font-weight: 600}
+#solved-banner.show{display: flex}
+canvas{display: block;border-radius: 10px;box-shadow: 0 4px 20px rgba(0, 0, 0, .12);cursor: crosshair;touch-action: none}
+.hint{font-size: .78rem;color: #9ca3af;margin-top: 8px}
+.controls{display: flex;flex-wrap: wrap;gap: 10px;justify-content: center;margin-top: 20px}
+.btn{border: none;border-radius: 8px;padding: 8px 18px;cursor: pointer;font-size: .85rem;font-weight: 500;display: inline-flex;align-items: center;gap: 6px;transition: opacity .15s}
+.btn:disabled{opacity: .4;cursor: not-allowed}
+.btn-outline{background: white;border: 1px solid #e5e7eb;color: #374151}
+.btn-outline:hover:not(:disabled){background: #f3f4f6}
+.btn-primary{background: #4f5fc4;color: white}
+.btn-primary:hover:not(:disabled){background: #3d4da8}
+.btn-secondary{background: #e5e7eb;color: #374151}
+.btn-secondary:hover:not(:disabled){background: #d1d5db}
+.stats{margin-top: 16px;font-size: .85rem;color: #6b7280;display: flex;gap: 20px}
+.stats strong{color: #1a1d2e}
+.toast{position: fixed;bottom: 24px;left: 50%;transform: translateX(-50%);background: #1a1d2e;color: white;padding: 10px 20px;border-radius: 10px;font-size: .9rem;opacity: 0;transition: opacity .3s;pointer-events: none;z-index: 999;white-space: nowrap}
+.toast.error{background: #dc2626}
+.toast.show{opacity: 1}
+.download-btn{margin-top: 20px;background: #4f5fc4;color: white;border: none;border-radius: 8px;padding: 10px 20px;font-size: 1rem;cursor: pointer;display: inline-flex;align-items: center;gap: 8px;transition: background 0.2s;width: 100%;justify-content: center}
+.download-btn:hover{background: #3d4da8}
+.daily-info{text-align: center;margin: 10px 0;font-size: 0.85rem;color: #6b7280}
+.daily-info strong{color: #f97316}
+.daily-countdown{text-align: center;margin: 5px 0 15px;font-size: 0.8rem;color: #6b7280}
+.daily-countdown strong{color: #f97316}
+.share-sheet{position: fixed;top: 0;left: 0;width: 100%;height: 100%;background: rgba(0, 0, 0, 0.5);display: none;justify-content: center;align-items: center;z-index: 1000}
+.share-content{background: white;border-radius: 12px;padding: 24px;width: 90%;max-width: 500px;max-height: 90vh;overflow-y: auto}
+.share-header{display: flex;justify-content: space-between;align-items: center;margin-bottom: 20px}
+.share-header h2{margin: 0;font-size: 1.5rem}
+.close-share{background: none;border: none;font-size: 1.5rem;cursor: pointer;color: #6b7280}
+.share-options{display: flex;flex-direction: column;gap: 16px}
+.share-option{margin-bottom: 16px}
+.share-option h3{margin-bottom: 8px;font-size: 1rem;color: #1a1d2e}
+.share-option p{font-size: .85rem;color: #6b7280;margin-bottom: 8px}
+.code-container{background: #f3f4f6;border-radius: 8px;padding: 12px;font-family: monospace;font-size: .8rem;overflow-x: auto;white-space: pre-wrap;word-break: break-all}
+.copy-btn{background: #4f5fc4;color: white;border: none;border-radius: 6px;padding: 8px 12px;font-size: .85rem;cursor: pointer;margin-top: 8px;width: 100%}
+.copy-btn:hover{background: #3d4da8}
+.copy-btn.copied{background: #10b981}
+
+/* Archive styles */
+#archive-screen{display: none;flex-direction: column;align-items: center;width: 100%}
+.archive-header{display: flex;align-items: center;justify-content: space-between;width: 100%;margin-bottom: 20px}
+.archive-title{font-size: 1.5rem;font-weight: 700;margin: 0}
+.month-nav{display: flex;align-items: center;gap: 10px}
+.nav-btn{background: none;border: 1px solid #e5e7eb;border-radius: 8px;padding: 6px 12px;cursor: pointer;font-size: .9rem}
+.nav-btn:hover{background: #f3f4f6}
+.month-display{font-weight: 600;font-size: 1.1rem}
+.calendar-grid{display: grid;grid-template-columns: repeat(7, 1fr);gap: 8px;width: 100%;margin-bottom: 20px}
+.calendar-header{display: contents}
+.calendar-header .day-name{font-size: .8rem;text-align: center;color: #6b7280;padding: 8px 0}
+.calendar-days{display: contents}
+.calendar-day{aspect-ratio: 1;display: flex;flex-direction: column;align-items: center;justify-content: center;background: white;border: 1px solid #e5e7eb;border-radius: 8px;font-size: .9rem;cursor: pointer;transition: all .2s}
+.calendar-day:hover{background: #f3f4f6}
+.calendar-day.past{background: #e8eaf8;color: #4f5fc4}
+.calendar-day.today{background: #4f5fc4;color: white}
+.calendar-day.future{color: #9ca3af;cursor: not-allowed}
+.calendar-day.solved{position: relative}
+.calendar-day.solved::after{content: "✓";position: absolute;top: 2px;right: 4px;font-size: .7rem;color: #10b981}
+.puzzle-list{width: 100%;margin-top: 20px}
+.puzzle-list h3{margin-bottom: 12px;font-size: 1.1rem}
+.puzzle-item{display: flex;justify-content: space-between;align-items: center;padding: 12px;background: white;border: 1px solid #e5e7eb;border-radius: 8px;margin-bottom: 8px;cursor: pointer;transition: all .2s}
+.puzzle-item:hover{background: #f3f4f6}
+.puzzle-item.solved{border-left: 4px solid #10b981}
+.puzzle-item .date{font-weight: 500}
+.puzzle-item .status{font-size: .8rem;color: #6b7280}
+.puzzle-item.solved .status{color: #10b981}
+
+@media (max-width: 480px){
+  h1{font-size: 2rem}
+  .cards{flex-direction: column;width: 100%;gap: 12px}
+  .card{width: 100%;flex: 0 0 auto;margin-left: 0;margin-right: 0}
+  .download-btn, .btn-outline{width: 100%}
+  body{padding: 24px 12px}
+  .screen{width: 100%;max-width: none;padding: 0 4px}
+  #home-screen{width: 100%;padding: 0 4px}
+  .hero{padding: 0 8px}
+  .cards{padding: 0 8px}
+  .rules{padding: 0 8px}
+  .calendar-grid{gap: 4px}
+  .calendar-day{font-size: .8rem}
+}
+@media (min-width: 481px){
+  .cards{flex-direction: row}
+  .screen{max-width: 520px}
+}
 </style>
 </head>
 <body>
@@ -86,7 +131,7 @@ canvas{display:block;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);cu
     <p class="desc">Divide the grid into rectangles so each rectangle contains exactly one number equal to its area.</p>
   </div>
   <div class="cards">
-    <div class="card challenge" onclick="startGame(10,10,'Challenge')">
+    <div class="card challenge" onclick="startGame(10, 10, 'Challenge')">
       <div class="card-icon">🟪</div>
       <h3>Play</h3>
       <p>10 × 10 grid • 20-25 clues</p>
@@ -95,6 +140,18 @@ canvas{display:block;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);cu
       <div class="card-icon">📅</div>
       <h3>Daily Puzzle</h3>
       <p>Unique puzzle every day</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card" onclick="openArchive()">
+      <div class="card-icon">📂</div>
+      <h3>Archive</h3>
+      <p>Browse past puzzles</p>
+    </div>
+    <div class="card" onclick="openShareSheet()">
+      <div class="card-icon">🔗</div>
+      <h3>Share</h3>
+      <p>Share with friends</p>
     </div>
   </div>
   <div class="rules">
@@ -111,7 +168,6 @@ canvas{display:block;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);cu
     <p>The Gitlab Repo for this is <a href="https://gitlab.com/linewize-sucks/shikaku-unlimited">here</a></p>
   </div>
   <button class="download-btn" onclick="downloadGame()">📥 Download Shikaku Unlimited</button>
-  <button class="btn btn-outline" onclick="openShareSheet()" style="margin-top:16px;width:100%;">🔗 Share This Game</button>
 </div>
 
 <div class="share-sheet" id="share-sheet">
@@ -123,21 +179,57 @@ canvas{display:block;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);cu
     <div class="share-options">
       <div class="share-option">
         <h3>Share Link</h3>
-        <p>Share this link with friends to play the game:</p>
-        <div class="code-container" id="share-link">https://shikaku-unlimited/pages.dev</div>
-        <button class="copy-btn" onclick="copyToClipboard('share-link',this)">Copy Link</button>
+        <p>Share this link with friends to play the game: </p>
+        <div class="code-container" id="share-link">https://shikaku-unlimited.pages.dev</div>
+        <button class="copy-btn" onclick="copyToClipboard('share-link', this)">Copy Link</button>
       </div>
       <div class="share-option">
         <h3>Embed Code</h3>
-        <p>Embed this game on your website:</p>
+        <p>Embed this game on your website: </p>
         <div class="code-container" id="embed-code"><iframe src="shikaku-unlimited.pages.dev" width="100%" height="600" frameborder="0"></iframe></div>
-        <button class="copy-btn" onclick="copyToClipboard('embed-code',this)">Copy Embed Code</button>
+        <button class="copy-btn" onclick="copyToClipboard('embed-code', this)">Copy Embed Code</button>
       </div>
       <div class="share-option">
         <h3>Full Game Code</h3>
-        <p>Download the complete HTML file to host locally:</p>
+        <p>Download the complete HTML file to host locally: </p>
         <button class="btn btn-primary" onclick="downloadGame()">📥 Download Game</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="archive-screen" class="screen">
+  <div class="archive-header">
+    <button class="btn-ghost" onclick="goHome()">← Back</button>
+    <h2 class="archive-title">Puzzle Archive</h2>
+    <div class="spacer"></div>
+  </div>
+  
+  <div class="month-nav">
+    <button class="nav-btn" onclick="prevMonth()">◀</button>
+    <div class="month-display" id="month-display">June 2023</div>
+    <button class="nav-btn" onclick="nextMonth()">▶</button>
+  </div>
+  
+  <div class="calendar-grid">
+    <div class="calendar-header">
+      <div class="day-name">Sun</div>
+      <div class="day-name">Mon</div>
+      <div class="day-name">Tue</div>
+      <div class="day-name">Wed</div>
+      <div class="day-name">Thu</div>
+      <div class="day-name">Fri</div>
+      <div class="day-name">Sat</div>
+    </div>
+    <div class="calendar-days" id="calendar-days">
+      <!-- Calendar days will be populated by JavaScript -->
+    </div>
+  </div>
+  
+  <div class="puzzle-list">
+    <h3>Recent Puzzles</h3>
+    <div id="puzzle-list">
+      <!-- Puzzle list will be populated by JavaScript -->
     </div>
   </div>
 </div>
@@ -161,59 +253,241 @@ canvas{display:block;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);cu
     <button class="btn btn-secondary" onclick="newPuzzle()">✦ New Puzzle</button>
   </div>
   <div class="stats">
-    <span>Rectangles: <strong id="stat-rects">0</strong></span>
-    <span>Clues: <strong id="stat-clues">0</strong></span>
+    <span>Rectangles:  <strong id="stat-rects">0</strong></span>
+    <span>Clues:  <strong id="stat-clues">0</strong></span>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function generatePartition(r,c,blockedCells=[]){const g=Array.from({length:r},()=>Array(c).fill(-1));let id=0;const rects=[];blockedCells.forEach(cell=>g[cell.r][cell.c]=-2);for(let i=0;i<r;i++)for(let j=0;j<c;j++){if(g[i][j]!==-1)continue;const maxH=Math.min(r-i,5),maxW=Math.min(c-j,5),opts=[];for(let h=1;h<=maxH;h++)for(let w=1;w<=maxW;w++){let free=true;for(let dr=0;dr<h&&free;dr++)for(let dc=0;dc<w&&free;dc++){if(i+dr>=r||j+dc>=c||g[i+dr][j+dc]!==-1)free=false}if(free)opts.push({h,w})}if(!opts.length)continue;const w=shuffleArray(opts).sort((a,b)=>b.h*b.w-a.h*a.w),pick=Math.random()<.7?w[0]:w[Math.floor(Math.random()*w.length)];for(let dr=0;dr<pick.h;dr++)for(let dc=0;dc<pick.w;dc++)g[i+dr][j+dc]=id;rects.push({id:id++,r:i,c:j,h:pick.h,w:pick.w,area:pick.h*pick.w})}return{g,rects}}
-function generatePuzzle(r,c,blockedCells=[]){let clues,validPuzzle=false;while(!validPuzzle){const{rects}=generatePartition(r,c,blockedCells);clues={};rects.forEach(rect=>{const dr=Math.floor(Math.random()*rect.h),dc=Math.floor(Math.random()*rect.w);clues[`${rect.r+dr},${rect.c+dc}`]=rect.area});const clueCount=Object.keys(clues).length;if(clueCount>=20&&clueCount<=25)validPuzzle=true}return{r,c,clues,blockedCells}}
-function checkSolution(p,{r,c,clues,blockedCells=[]}){const cov=Array.from({length:r},()=>Array(c).fill(-1));if(blockedCells)blockedCells.forEach(cell=>cov[cell.r][cell.c]=-2);for(let i=0;i<p.length;i++){const{r1,c1,r2,c2}=p[i];for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){if(x<0||x>=r||y<0||y>=c||cov[x][y]!==-1)return false;cov[x][y]=i}}for(let i=0;i<r;i++)for(let j=0;j<c;j++)if(cov[i][j]===-1)return false;for(let i=0;i<p.length;i++){const{r1,c1,r2,c2}=p[i],area=(r2-r1+1)*(c2-c1+1);let cnt=0,val=0;for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){const k=`${x},${y}`;if(clues[k]!==undefined){cnt++;val=clues[k]}}if(cnt!==1||val!==area)return false}return true}
-function rectanglesOverlap(r1,r2){return r1.r1<=r2.r2&&r1.r2>=r2.r1&&r1.c1<=r2.c2&&r1.c2>=r2.c1}
-function hasOverlap(newRect,existingRects){for(const rect of existingRects)if(rectanglesOverlap(newRect,rect))return true;return false}
-const japanesePatterns=[[[0,0,0,0,0],[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0],[0,0,0,0,0]],[[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0]],[[0,0,0,0,0],[1,1,1,1,1],[0,0,1,0,0],[1,1,1,1,1],[0,0,0,0,0]],[[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]],[[1,1,1,1,1],[1,0,0,0,0],[1,1,1,1,1],[0,0,0,0,1],[1,1,1,1,1]],[[0,1,1,1,1],[1,0,0,0,0],[1,1,1,1,1],[1,0,0,0,1],[1,1,1,1,1]],[[1,1,1,1,1],[0,0,0,1,0],[0,0,1,0,0],[0,1,0,0,0],[1,0,0,0,0]],[[0,1,1,1,0],[1,0,0,0,1],[0,1,1,1,0],[1,0,0,0,1],[0,1,1,1,0]],[[1,1,1,1,0],[1,0,0,0,1],[1,1,1,1,1],[0,0,0,0,1],[1,1,1,1,1]],[[0,0,1,0,0],[0,0,1,0,0],[1,1,1,1,1],[0,0,1,0,0],[0,0,1,0,0]]];
+// Existing functions from the original code
+function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i], a[j]]=[a[j], a[i]]}return a}
+function generatePartition(r, c, blockedCells=[]){const g=Array.from({length: r}, ()=>Array(c).fill(-1));let id=0;const rects=[];blockedCells.forEach(cell=>g[cell.r][cell.c]=-2);for(let i=0;i<r;i++)for(let j=0;j<c;j++){if(g[i][j]!==-1)continue;const maxH=Math.min(r-i, 5), maxW=Math.min(c-j, 5), opts=[];for(let h=1;h<=maxH;h++)for(let w=1;w<=maxW;w++){let free=true;for(let dr=0;dr<h&&free;dr++)for(let dc=0;dc<w&&free;dc++){if(i+dr>=r||j+dc>=c||g[i+dr][j+dc]!==-1)free=false}if(free)opts.push({h, w})}if(!opts.length)continue;const w=shuffleArray(opts).sort((a, b)=>b.h*b.w-a.h*a.w), pick=Math.random()<.7?w[0]: w[Math.floor(Math.random()*w.length)];for(let dr=0;dr<pick.h;dr++)for(let dc=0;dc<pick.w;dc++)g[i+dr][j+dc]=id;rects.push({id: id++, r: i, c: j, h: pick.h, w: pick.w, area: pick.h*pick.w})}return{g, rects}}
+function generatePuzzle(r, c, blockedCells=[]){let clues, validPuzzle=false;while(!validPuzzle){const{rects}=generatePartition(r, c, blockedCells);clues={};rects.forEach(rect=>{const dr=Math.floor(Math.random()*rect.h), dc=Math.floor(Math.random()*rect.w);clues[`${rect.r+dr}, ${rect.c+dc}`]=rect.area});const clueCount=Object.keys(clues).length;if(clueCount>=20&&clueCount<=25)validPuzzle=true}return{r, c, clues, blockedCells}}
+function checkSolution(p, {r, c, clues, blockedCells=[]}){const cov=Array.from({length: r}, ()=>Array(c).fill(-1));if(blockedCells)blockedCells.forEach(cell=>cov[cell.r][cell.c]=-2);for(let i=0;i<p.length;i++){const{r1, c1, r2, c2}=p[i];for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){if(x<0||x>=r||y<0||y>=c||cov[x][y]!==-1)return false;cov[x][y]=i}}for(let i=0;i<r;i++)for(let j=0;j<c;j++)if(cov[i][j]===-1)return false;for(let i=0;i<p.length;i++){const{r1, c1, r2, c2}=p[i], area=(r2-r1+1)*(c2-c1+1);let cnt=0, val=0;for(let x=r1;x<=r2;x++)for(let y=c1;y<=c2;y++){const k=`${x}, ${y}`;if(clues[k]!==undefined){cnt++;val=clues[k]}}if(cnt!==1||val!==area)return false}return true}
+function rectanglesOverlap(r1, r2){return r1.r1<=r2.r2&&r1.r2>=r2.r1&&r1.c1<=r2.c2&&r1.c2>=r2.c1}
+function hasOverlap(newRect, existingRects){for(const rect of existingRects)if(rectanglesOverlap(newRect, rect))return true;return false}
+const japanesePatterns=[[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 1, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]], [[1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 0, 1, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1]], [[1, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1]], [[0, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1]], [[1, 1, 1, 1, 1], [0, 0, 0, 1, 0], [0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [1, 0, 0, 0, 0]], [[0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [0, 1, 1, 1, 0]], [[1, 1, 1, 1, 0], [1, 0, 0, 0, 1], [1, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1]], [[0, 0, 1, 0, 0], [0, 0, 1, 0, 0], [1, 1, 1, 1, 1], [0, 0, 1, 0, 0], [0, 0, 1, 0, 0]]];
 function getPSTDate(){const now=new Date();const pstOffset=-8*60;const utc=now.getTime()+(now.getTimezoneOffset()*60000);return new Date(utc+(pstOffset*60000))}
-function getDailyPuzzleKey(){const pstDate=getPSTDate();const year=pstDate.getFullYear();const month=String(pstDate.getMonth()+1).padStart(2,'0');const day=String(pstDate.getDate()).padStart(2,'0');return`${year}-${month}-${day}`}
-function generateDailyPuzzle(r,c,dateKey){let seed=0;for(let i=0;i<dateKey.length;i++)seed=(seed*31+dateKey.charCodeAt(i))%1000000;function seededRandom(){seed|=0;seed=seed+0x6D2B79F5|0;var t=seed^seed>>>15;t=t+Math.imul(t,0x1b35)|0;t=t^t>>>13;t=Math.imul(t,0x1966ca5)|0;t=t^t>>>16;return(t>>>0)/4294967296}const originalRandom=Math.random;Math.random=seededRandom;const patternIndex=Math.floor(seededRandom()*japanesePatterns.length);const pattern=japanesePatterns[patternIndex];const blockedCells=[];const startRow=Math.floor((r-pattern.length)/2);const startCol=Math.floor((c-pattern[0].length)/2);for(let i=0;i<pattern.length;i++)for(let j=0;j<pattern[i].length;j++)if(pattern[i][j]===1)blockedCells.push({r:startRow+i,c:startCol+j});const puzzle=generatePuzzle(r,c,blockedCells);Math.random=originalRandom;return{...puzzle,dateKey,characterIndex:patternIndex}}
-const COLORS=[['rgba(147,197,23,.65)','#3b82f6'],['rgba(110,231,183,.65)','#10b981'],['rgba(253,211,77,.65)','#f59e0b'],['rgba(252,165,165,.65)','#ef4444'],['rgba(196,181,253,.65)','#8b5cf6'],['rgba(103,232,249,.65)','#06b6d4'],['rgba(253,186,116,.65)','#f97316'],['rgba(249,168,212,.65)','#ec4899'],['rgba(153,246,228,.65)','#14b8a6'],['rgba(165,180,252,.65)','#6366f1'],['rgba(187,247,208,.65)','#22c55e'],['rgba(240,171,252,.65)','#d946ef']];
-let puzzle=null,userRects=[],moveHistory=[],solved=false,dragStart=null,dragEnd=null,cellSize=48;
-let dragThreshold=5,isDragging=false,countdownInterval=null;
-const canvas=document.getElementById('grid-canvas'),ctx=canvas.getContext('2d');
-function draw(){if(!puzzle)return;const{r,c,clues,blockedCells=[]}=puzzle;canvas.width=c*cellSize;canvas.height=r*cellSize;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(0,0,canvas.width,canvas.height,10);ctx.fill();if(blockedCells){ctx.fillStyle='rgba(156,163,175,0.5)';blockedCells.forEach(cell=>{const x=cell.c*cellSize,y=cell.r*cellSize;ctx.fillRect(x,y,cellSize,cellSize)})}userRects.forEach(rect=>{const[fill,stroke]=COLORS[rect.color%COLORS.length];ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;const x=rect.c1*cellSize+2,y=rect.r1*cellSize+2,w=(rect.c2-rect.c1+1)*cellSize-4,h=(rect.r2-rect.r1+1)*cellSize-4;ctx.beginPath();ctx.roundRect(x,y,w,h,4);ctx.fill();ctx.stroke()});if(dragStart&&dragEnd&&isDragging){const r1=Math.min(dragStart.r,dragEnd.r),c1=Math.min(dragStart.c,dragEnd.c),r2=Math.max(dragStart.r,dragEnd.r),c2=Math.max(dragStart.c,dragEnd.c);const newRect={r1,c1,r2,c2};const wouldOverlap=hasOverlap(newRect,userRects);let blockedOverlap=false;if(puzzle.blockedCells)for(const cell of puzzle.blockedCells)if(cell.r>=r1&&cell.r<=r2&&cell.c>=c1&&cell.c<=c2){blockedOverlap=true;break}if(wouldOverlap||blockedOverlap){ctx.fillStyle='rgba(239,68,68,.25)';ctx.strokeStyle='rgba(239,68,68,.8)'}else{ctx.fillStyle='rgba(79,95,196,.18)';ctx.strokeStyle='rgba(79,95,196,.6)'}ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(c1*cellSize+1,r1*cellSize+1,(c2-c1+1)*cellSize-2,(r2-r1+1)*cellSize-2,4);ctx.fill();ctx.stroke()}ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=1;for(let i=0;i<=r;i++){ctx.beginPath();ctx.moveTo(0,i*cellSize);ctx.lineTo(c*cellSize,i*cellSize);ctx.stroke()}for(let i=0;i<=c;i++){ctx.beginPath();ctx.moveTo(i*cellSize,0);ctx.lineTo(i*cellSize,r*cellSize);ctx.stroke()}const fs=Math.max(12,cellSize*.42);ctx.font=`bold ${fs}px 'Segoe UI',system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';Object.entries(clues).forEach(([k,v])=>{const[r,c]=k.split(',').map(Number);ctx.fillStyle='rgba(0,0,0,.85)';ctx.fillText(v,c*cellSize+cellSize/2,r*cellSize+cellSize/2)});updateStats()}
-function updateStats(){document.getElementById('stat-rects').textContent=userRects.length;document.getElementById('stat-clues').textContent=puzzle?Object.keys(puzzle.clues).length:0;document.getElementById('btn-undo').disabled=moveHistory.length===0||solved;const resetButton=document.querySelector('.btn-secondary');if(puzzle&&puzzle.isDaily){resetButton.style.display='none'}else{resetButton.style.display='inline-flex'}}
-function getCell(x,y){const rect=canvas.getBoundingClientRect();const c=Math.floor((x-rect.left)/cellSize);const r=Math.floor((y-rect.top)/cellSize);return r>=0&&r<puzzle.r&&c>=0&&c<puzzle.c?{r,c}:null}
-function isBlockedCell(r,c){if(!puzzle.blockedCells)return false;return puzzle.blockedCells.some(cell=>cell.r===r&&cell.c===c)}
-function getRectangleAtCell(cell){for(let i=0;i<userRects.length;i++){const rect=userRects[i];if(cell.r>=rect.r1&&cell.r<=rect.r2&&cell.c>=rect.c1&&cell.c<=rect.c2){return{index:i,rect:rect}}}return null}
-canvas.addEventListener('mousedown',e=>{if(solved)return;e.preventDefault();const c=getCell(e.clientX,e.clientY);if(!c)return;if(e.button===0){if(!isBlockedCell(c.r,c.c)){const rectInfo=getRectangleAtCell(c);if(rectInfo){moveHistory.push([...userRects]);userRects.splice(rectInfo.index,1);draw();return}dragStart=c;dragEnd=c;isDragging=false;draw()}}else if(e.button===2){if(solved)return;const n=userRects.filter(r=>!(c.r>=r.r1&&c.r<=r.r2&&c.c>=r.c1&&c.c<=r.c2));if(n.length!==userRects.length){moveHistory.push([...userRects]);userRects=n;draw()}}});
-canvas.addEventListener('mousemove',e=>{if(!dragStart||solved)return;const c=getCell(e.clientX,e.clientY);if(c){dragEnd=c;const dx=Math.abs(dragEnd.c-dragStart.c);const dy=Math.abs(dragEnd.r-dragStart.r);if(dx>0||dy>0)isDragging=true;draw()}});
-canvas.addEventListener('mouseup',e=>{if(e.button!==0)return;if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;return}if(isDragging)commitRect();else if(dragStart&&dragEnd)commitRect();dragStart=dragEnd=null;isDragging=false;draw()});
-canvas.addEventListener('mouseleave',()=>{if(dragStart){dragStart=dragEnd=null;isDragging=false;draw()}});
-canvas.addEventListener('contextmenu',e=>{e.preventDefault()});
-canvas.addEventListener('touchstart',e=>{if(solved)return;e.preventDefault();const t=e.touches[0],c=getCell(t.clientX,t.clientY);if(c&&!isBlockedCell(c.r,c.c)){dragStart=c;dragEnd=c;isDragging=false;draw()}},{passive:false});
-canvas.addEventListener('touchmove',e=>{if(!dragStart||solved)return;e.preventDefault();const t=e.touches[0],c=getCell(t.clientX,t.clientY);if(c){dragEnd=c;const dx=Math.abs(dragEnd.c-dragStart.c);const dy=Math.abs(dragEnd.r-dragStart.r);if(dx>0||dy>0)isDragging=true;draw()}},{passive:false});
-canvas.addEventListener('touchend',e=>{e.preventDefault();if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;isDragging=false;return}if(isDragging)commitRect();else if(dragStart&&dragEnd)commitRect();dragStart=dragEnd=null;isDragging=false;draw()},{passive:false});
-function commitRect(){const r1=Math.min(dragStart.r,dragEnd.r),c1=Math.min(dragStart.c,dragEnd.c),r2=Math.max(dragStart.r,dragEnd.r),c2=Math.max(dragStart.c,dragEnd.c);if(puzzle.blockedCells)for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(isBlockedCell(r,c)){showToast('Cannot place rectangle over blocked cells!',true);dragStart=dragEnd=null;isDragging=false;draw();return}const newRect={r1,c1,r2,c2,color:userRects.length};if(hasOverlap(newRect,userRects)){showToast('Rectangles cannot overlap!',true);dragStart=dragEnd=null;isDragging=false;draw();return}moveHistory.push([...userRects]);userRects=[...userRects,newRect];dragStart=dragEnd=null;isDragging=false;draw();if(checkSolution(userRects,puzzle)){solved=true;document.getElementById('solved-banner').classList.add('show');showToast(' Puzzle solved!',false);draw()}}
+function getDailyPuzzleKey(){const pstDate=getPSTDate();const year=pstDate.getFullYear();const month=String(pstDate.getMonth()+1).padStart(2, '0');const day=String(pstDate.getDate()).padStart(2, '0');return`${year}-${month}-${day}`}
+function generateDailyPuzzle(r, c, dateKey){let seed=0;for(let i=0;i<dateKey.length;i++)seed=(seed*31+dateKey.charCodeAt(i))%1000000;function seededRandom(){seed|=0;seed=seed+0x6D2B79F5|0;var t=seed^seed>>>15;t=t+Math.imul(t, 0x1b35)|0;t=t^t>>>13;t=Math.imul(t, 0x1966ca5)|0;t=t^t>>>16;return(t>>>0)/4294967296}const originalRandom=Math.random;Math.random=seededRandom;const patternIndex=Math.floor(seededRandom()*japanesePatterns.length);const pattern=japanesePatterns[patternIndex];const blockedCells=[];const startRow=Math.floor((r-pattern.length)/2);const startCol=Math.floor((c-pattern[0].length)/2);for(let i=0;i<pattern.length;i++)for(let j=0;j<pattern[i].length;j++)if(pattern[i][j]===1)blockedCells.push({r: startRow+i, c: startCol+j});const puzzle=generatePuzzle(r, c, blockedCells);Math.random=originalRandom;return{...puzzle, dateKey, characterIndex: patternIndex}}
+const COLORS=[['rgba(147, 197, 23, .65)', '#3b82f6'], ['rgba(110, 231, 183, .65)', '#10b981'], ['rgba(253, 211, 77, .65)', '#f59e0b'], ['rgba(252, 165, 165, .65)', '#ef4444'], ['rgba(196, 181, 253, .65)', '#8b5cf6'], ['rgba(103, 232, 249, .65)', '#06b6d4'], ['rgba(253, 186, 116, .65)', '#f97316'], ['rgba(249, 168, 212, .65)', '#ec4899'], ['rgba(153, 246, 228, .65)', '#14b8a6'], ['rgba(165, 180, 252, .65)', '#6366f1'], ['rgba(187, 247, 208, .65)', '#22c55e'], ['rgba(240, 171, 252, .65)', '#d946ef']];
+let puzzle=null, userRects=[], moveHistory=[], solved=false, dragStart=null, dragEnd=null, cellSize=48;
+let dragThreshold=5, isDragging=false, countdownInterval=null;
+const canvas=document.getElementById('grid-canvas'), ctx=canvas.getContext('2d');
+function draw(){if(!puzzle)return;const{r, c, clues, blockedCells=[]}=puzzle;canvas.width=c*cellSize;canvas.height=r*cellSize;ctx.clearRect(0, 0, canvas.width, canvas.height);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(0, 0, canvas.width, canvas.height, 10);ctx.fill();if(blockedCells){ctx.fillStyle='rgba(156, 163, 175, 0.5)';blockedCells.forEach(cell=>{const x=cell.c*cellSize, y=cell.r*cellSize;ctx.fillRect(x, y, cellSize, cellSize)})}userRects.forEach(rect=>{const[fill, stroke]=COLORS[rect.color%COLORS.length];ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;const x=rect.c1*cellSize+2, y=rect.r1*cellSize+2, w=(rect.c2-rect.c1+1)*cellSize-4, h=(rect.r2-rect.r1+1)*cellSize-4;ctx.beginPath();ctx.roundRect(x, y, w, h, 4);ctx.fill();ctx.stroke()});if(dragStart&&dragEnd&&isDragging){const r1=Math.min(dragStart.r, dragEnd.r), c1=Math.min(dragStart.c, dragEnd.c), r2=Math.max(dragStart.r, dragEnd.r), c2=Math.max(dragStart.c, dragEnd.c);const newRect={r1, c1, r2, c2};const wouldOverlap=hasOverlap(newRect, userRects);let blockedOverlap=false;if(puzzle.blockedCells)for(const cell of puzzle.blockedCells)if(cell.r>=r1&&cell.r<=r2&&cell.c>=c1&&cell.c<=c2){blockedOverlap=true;break}if(wouldOverlap||blockedOverlap){ctx.fillStyle='rgba(239, 68, 68, .25)';ctx.strokeStyle='rgba(239, 68, 68, .8)'}else{ctx.fillStyle='rgba(79, 95, 196, .18)';ctx.strokeStyle='rgba(79, 95, 196, .6)'}ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(c1*cellSize+1, r1*cellSize+1, (c2-c1+1)*cellSize-2, (r2-r1+1)*cellSize-2, 4);ctx.fill();ctx.stroke()}ctx.strokeStyle='rgba(0, 0, 0, .1)';ctx.lineWidth=1;for(let i=0;i<=r;i++){ctx.beginPath();ctx.moveTo(0, i*cellSize);ctx.lineTo(c*cellSize, i*cellSize);ctx.stroke()}for(let i=0;i<=c;i++){ctx.beginPath();ctx.moveTo(i*cellSize, 0);ctx.lineTo(i*cellSize, r*cellSize);ctx.stroke()}const fs=Math.max(12, cellSize*.42);ctx.font=`bold ${fs}px 'Segoe UI', system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';Object.entries(clues).forEach(([k, v])=>{const[r, c]=k.split(', ').map(Number);ctx.fillStyle='rgba(0, 0, 0, .85)';ctx.fillText(v, c*cellSize+cellSize/2, r*cellSize+cellSize/2)});updateStats()}
+function updateStats(){document.getElementById('stat-rects').textContent=userRects.length;document.getElementById('stat-clues').textContent=puzzle?Object.keys(puzzle.clues).length: 0;document.getElementById('btn-undo').disabled=moveHistory.length===0||solved;const resetButton=document.querySelector('.btn-secondary');if(puzzle&&puzzle.isDaily){resetButton.style.display='none'}else{resetButton.style.display='inline-flex'}}
+function getCell(x, y){const rect=canvas.getBoundingClientRect();const c=Math.floor((x-rect.left)/cellSize);const r=Math.floor((y-rect.top)/cellSize);return r>=0&&r<puzzle.r&&c>=0&&c<puzzle.c?{r, c}: null}
+function isBlockedCell(r, c){if(!puzzle.blockedCells)return false;return puzzle.blockedCells.some(cell=>cell.r===r&&cell.c===c)}
+function getRectangleAtCell(cell){for(let i=0;i<userRects.length;i++){const rect=userRects[i];if(cell.r>=rect.r1&&cell.r<=rect.r2&&cell.c>=rect.c1&&cell.c<=rect.c2){return{index: i, rect: rect}}}return null}
+canvas.addEventListener('mousedown', e=>{if(solved)return;e.preventDefault();const c=getCell(e.clientX, e.clientY);if(!c)return;if(e.button===0){if(!isBlockedCell(c.r, c.c)){const rectInfo=getRectangleAtCell(c);if(rectInfo){moveHistory.push([...userRects]);userRects.splice(rectInfo.index, 1);draw();return}dragStart=c;dragEnd=c;isDragging=false;draw()}}else if(e.button===2){if(solved)return;const n=userRects.filter(r=>!(c.r>=r.r1&&c.r<=r.r2&&c.c>=r.c1&&c.c<=r.c2));if(n.length!==userRects.length){moveHistory.push([...userRects]);userRects=n;draw()}}});
+canvas.addEventListener('mousemove', e=>{if(!dragStart||solved)return;const c=getCell(e.clientX, e.clientY);if(c){dragEnd=c;const dx=Math.abs(dragEnd.c-dragStart.c);const dy=Math.abs(dragEnd.r-dragStart.r);if(dx>0||dy>0)isDragging=true;draw()}});
+canvas.addEventListener('mouseup', e=>{if(e.button!==0)return;if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;return}if(isDragging)commitRect();else if(dragStart&&dragEnd)commitRect();dragStart=dragEnd=null;isDragging=false;draw()});
+canvas.addEventListener('mouseleave', ()=>{if(dragStart){dragStart=dragEnd=null;isDragging=false;draw()}});
+canvas.addEventListener('contextmenu', e=>{e.preventDefault()});
+canvas.addEventListener('touchstart', e=>{if(solved)return;e.preventDefault();const t=e.touches[0], c=getCell(t.clientX, t.clientY);if(c&&!isBlockedCell(c.r, c.c)){dragStart=c;dragEnd=c;isDragging=false;draw()}}, {passive: false});
+canvas.addEventListener('touchmove', e=>{if(!dragStart||solved)return;e.preventDefault();const t=e.touches[0], c=getCell(t.clientX, t.clientY);if(c){dragEnd=c;const dx=Math.abs(dragEnd.c-dragStart.c);const dy=Math.abs(dragEnd.r-dragStart.r);if(dx>0||dy>0)isDragging=true;draw()}}, {passive: false});
+canvas.addEventListener('touchend', e=>{e.preventDefault();if(!dragStart||!dragEnd||solved){dragStart=dragEnd=null;isDragging=false;return}if(isDragging)commitRect();else if(dragStart&&dragEnd)commitRect();dragStart=dragEnd=null;isDragging=false;draw()}, {passive: false});
+function commitRect(){const r1=Math.min(dragStart.r, dragEnd.r), c1=Math.min(dragStart.c, dragEnd.c), r2=Math.max(dragStart.r, dragEnd.r), c2=Math.max(dragStart.c, dragEnd.c);if(puzzle.blockedCells)for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(isBlockedCell(r, c)){showToast('Cannot place rectangle over blocked cells!', true);dragStart=dragEnd=null;isDragging=false;draw();return}const newRect={r1, c1, r2, c2, color: userRects.length};if(hasOverlap(newRect, userRects)){showToast('Rectangles cannot overlap!', true);dragStart=dragEnd=null;isDragging=false;draw();return}moveHistory.push([...userRects]);userRects=[...userRects, newRect];dragStart=dragEnd=null;isDragging=false;draw();if(checkSolution(userRects, puzzle)){solved=true;document.getElementById('solved-banner').classList.add('show');showToast(' Puzzle solved!', false);draw()}}
 function undo(){if(!moveHistory.length)return;userRects=moveHistory.pop();draw()}
 function reset(){moveHistory.push([...userRects]);userRects=[];draw()}
-function newPuzzle(){if(puzzle&&puzzle.isDaily)startDailyGame();else{puzzle=generatePuzzle(puzzle.r,puzzle.c);userRects=[];moveHistory=[];solved=false;document.getElementById('solved-banner').classList.remove('show');draw()}}
-function goHome(){document.getElementById('play-screen').style.display='none';document.getElementById('home-screen').style.display='flex'}
-function startGame(r,c,d){const maxSize=Math.min(480,window.innerWidth-48);cellSize=Math.floor(maxSize/Math.max(r,c));canvas.width=cellSize*c;canvas.height=cellSize*r;puzzle=generatePuzzle(r,c);userRects=[];moveHistory=[];solved=false;document.getElementById('play-info').textContent=`${d} ${r}×${c}`;document.getElementById('daily-info').textContent='';document.getElementById('daily-countdown').textContent='';clearInterval(countdownInterval);document.getElementById('solved-banner').classList.remove('show');document.getElementById('home-screen').style.display='none';document.getElementById('play-screen').style.display='flex';draw()}
-function startDailyGame(){const r=10,c=10;const maxSize=Math.min(480,window.innerWidth-48);cellSize=Math.floor(maxSize/Math.max(r,c));canvas.width=cellSize*c;canvas.height=cellSize*r;const dateKey=getDailyPuzzleKey();puzzle=generateDailyPuzzle(r,c,dateKey);puzzle.isDaily=true;userRects=[];moveHistory=[];solved=false;document.getElementById('play-info').textContent=`Daily ${r}×${c}`;const pstDate=getPSTDate();const options={weekday:'long',year:'numeric',month:'long',day:'numeric'};const dateString=pstDate.toLocaleDateString('en-US',options);document.getElementById('daily-info').innerHTML=`Puzzle for <strong>${dateString}</strong> (PST)`;startCountdown();document.getElementById('solved-banner').classList.remove('show');document.getElementById('home-screen').style.display='none';document.getElementById('play-screen').style.display='flex';draw()}
-function getTimeUntilNextPSTMidnight(){const now=new Date();const pstOffset=-8*60;const utc=now.getTime()+(now.getTimezoneOffset()*60000);const pstTime=new Date(utc+(pstOffset*60000));const nextMidnight=new Date(pstTime);nextMidnight.setHours(24,0,0,0);const diff=nextMidnight.getTime()-pstTime.getTime();const hours=Math.floor(diff/(1000*60*60));const minutes=Math.floor((diff%(1000*60*60))/(1000*60));const seconds=Math.floor((diff%(1000*60))/1000);return{hours,minutes,seconds,total:diff}}
-function startCountdown(){if(countdownInterval)clearInterval(countdownInterval);updateCountdown();countdownInterval=setInterval(updateCountdown,1000)}
-function updateCountdown(){const{hours,minutes,seconds}=getTimeUntilNextPSTMidnight();const timeString=`${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;document.getElementById('daily-countdown').innerHTML=`Next puzzle in: <strong>${timeString}</strong>`;if(hours===0&&minutes===0&&seconds===0){clearInterval(countdownInterval);startDailyGame()}}
-let toastTimer;function showToast(msg,isError){const t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(isError?' error':'')+' show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
-function downloadGame(){const htmlContent=document.documentElement.outerHTML;const blob=new Blob([htmlContent],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='shikaku-unlimited.html';document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);window.URL.revokeObjectURL(url)},100);showToast(' Download started!',false)}
+function newPuzzle(){if(puzzle&&puzzle.isDaily)startDailyGame();else{puzzle=generatePuzzle(puzzle.r, puzzle.c);userRects=[];moveHistory=[];solved=false;document.getElementById('solved-banner').classList.remove('show');draw()}}
+function goHome(){document.getElementById('play-screen').style.display='none';document.getElementById('home-screen').style.display='flex';document.getElementById('archive-screen').style.display='none';}
+function startGame(r, c, d){const maxSize=Math.min(480, window.innerWidth-48);cellSize=Math.floor(maxSize/Math.max(r, c));canvas.width=cellSize*c;canvas.height=cellSize*r;puzzle=generatePuzzle(r, c);userRects=[];moveHistory=[];solved=false;document.getElementById('play-info').textContent=`${d} ${r}×${c}`;document.getElementById('daily-info').textContent='';document.getElementById('daily-countdown').textContent='';clearInterval(countdownInterval);document.getElementById('solved-banner').classList.remove('show');document.getElementById('home-screen').style.display='none';document.getElementById('play-screen').style.display='flex';document.getElementById('archive-screen').style.display='none';draw()}
+function startDailyGame(){const r=10, c=10;const maxSize=Math.min(480, window.innerWidth-48);cellSize=Math.floor(maxSize/Math.max(r, c));canvas.width=cellSize*c;canvas.height=cellSize*r;const dateKey=getDailyPuzzleKey();puzzle=generateDailyPuzzle(r, c, dateKey);puzzle.isDaily=true;userRects=[];moveHistory=[];solved=false;document.getElementById('play-info').textContent=`Daily ${r}×${c}`;const pstDate=getPSTDate();const options={weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'};const dateString=pstDate.toLocaleDateString('en-US', options);document.getElementById('daily-info').innerHTML=`Puzzle for <strong>${dateString}</strong> (PST)`;startCountdown();document.getElementById('solved-banner').classList.remove('show');document.getElementById('home-screen').style.display='none';document.getElementById('play-screen').style.display='flex';document.getElementById('archive-screen').style.display='none';draw()}
+function getTimeUntilNextPSTMidnight(){const now=new Date();const pstOffset=-8*60;const utc=now.getTime()+(now.getTimezoneOffset()*60000);const pstTime=new Date(utc+(pstOffset*60000));const nextMidnight=new Date(pstTime);nextMidnight.setHours(24, 0, 0, 0);const diff=nextMidnight.getTime()-pstTime.getTime();const hours=Math.floor(diff/(1000*60*60));const minutes=Math.floor((diff%(1000*60*60))/(1000*60));const seconds=Math.floor((diff%(1000*60))/1000);return{hours, minutes, seconds, total: diff}}
+function startCountdown(){if(countdownInterval)clearInterval(countdownInterval);updateCountdown();countdownInterval=setInterval(updateCountdown, 1000)}
+function updateCountdown(){const{hours, minutes, seconds}=getTimeUntilNextPSTMidnight();const timeString=`${hours.toString().padStart(2, '0')}: ${minutes.toString().padStart(2, '0')}: ${seconds.toString().padStart(2, '0')}`;document.getElementById('daily-countdown').innerHTML=`Next puzzle in:  <strong>${timeString}</strong>`;if(hours===0&&minutes===0&&seconds===0){clearInterval(countdownInterval);startDailyGame()}}
+let toastTimer;function showToast(msg, isError){const t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(isError?' error': '')+' show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'), 2800)}
+function downloadGame(){const htmlContent=document.documentElement.outerHTML;const blob=new Blob([htmlContent], {type: 'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='shikaku-unlimited.html';document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);window.URL.revokeObjectURL(url)}, 100);showToast(' Download started!', false)}
 function openShareSheet(){const shareSheet=document.getElementById('share-sheet');const shareLink=document.getElementById('share-link');const embedCode=document.getElementById('embed-code');const currentUrl=window.location.href;shareLink.textContent="https://shikaku-unlimited.pages.dev";embedCode.textContent=`<iframe src="https://shikaku-unlimited.pages.dev" width="100%" height="600" frameborder="0"></iframe>`;shareSheet.style.display='flex'}
 function closeShareSheet(){document.getElementById('share-sheet').style.display='none'}
-function copyToClipboard(elementId,button){const element=document.getElementById(elementId);const text=element.textContent;navigator.clipboard.writeText(text).then(()=>{const originalText=button.textContent;button.textContent='Copied!';button.classList.add('copied');setTimeout(()=>{button.textContent=originalText;button.classList.remove('copied')},2000)}).catch(err=>{showToast('Failed to copy: '+err,true)})}
-window.addEventListener('click',function(event){const shareSheet=document.getElementById('share-sheet');if(event.target===shareSheet){closeShareSheet()}});
-if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.beginPath();this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);this.closePath()}}
-window.addEventListener('load',()=>{if(document.getElementById('play-screen').style.display!=='none'&&puzzle&&puzzle.isDaily)startCountdown()});
+function copyToClipboard(elementId, button){const element=document.getElementById(elementId);const text=element.textContent;navigator.clipboard.writeText(text).then(()=>{const originalText=button.textContent;button.textContent='Copied!';button.classList.add('copied');setTimeout(()=>{button.textContent=originalText;button.classList.remove('copied')}, 2000)}).catch(err=>{showToast('Failed to copy:  '+err, true)})}
+window.addEventListener('click', function(event){const shareSheet=document.getElementById('share-sheet');if(event.target===shareSheet){closeShareSheet()}});
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x, y, w, h, r){this.beginPath();this.moveTo(x+r, y);this.lineTo(x+w-r, y);this.quadraticCurveTo(x+w, y, x+w, y+r);this.lineTo(x+w, y+h-r);this.quadraticCurveTo(x+w, y+h, x+w-r, y+h);this.lineTo(x+r, y+h);this.quadraticCurveTo(x, y+h, x, y+h-r);this.lineTo(x, y+r);this.quadraticCurveTo(x, y, x+r, y);this.closePath()}}
+
+// Archive functionality
+let currentMonth = new Date().getMonth();
+let currentYear = new Date().getFullYear();
+let solvedPuzzles = JSON.parse(localStorage.getItem('solvedPuzzles')) || {};
+
+// Initialize archive screen
+function openArchive() {
+  document.getElementById('home-screen').style.display = 'none';
+  document.getElementById('play-screen').style.display = 'none';
+  document.getElementById('archive-screen').style.display = 'flex';
+  renderCalendar();
+  renderPuzzleList();
+}
+
+// Render calendar for the current month
+function renderCalendar() {
+  const monthNames = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+  
+  document.getElementById('month-display').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+  
+  const daysContainer = document.getElementById('calendar-days');
+  daysContainer.innerHTML = '';
+  
+  // Get first day of month and number of days
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  
+  // Add empty cells for days before the first day
+  for (let i = 0; i < firstDay; i++) {
+    const emptyCell = document.createElement('div');
+    emptyCell.className = 'calendar-day';
+    daysContainer.appendChild(emptyCell);
+  }
+  
+  // Add cells for each day of the month
+  const today = new Date();
+  const todayKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dayCell = document.createElement('div');
+    dayCell.className = 'calendar-day';
+    dayCell.textContent = day;
+    
+    const dateKey = `${currentYear}-${String(currentMonth+1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    
+    // Check if this is today
+    if (dateKey === todayKey) {
+      dayCell.classList.add('today');
+    } 
+    // Check if this is a past date
+    else if (new Date(currentYear, currentMonth, day) < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+      dayCell.classList.add('past');
+      
+      // Check if puzzle was solved
+      if (solvedPuzzles[dateKey]) {
+        dayCell.classList.add('solved');
+      }
+      
+      // Add click event to play this puzzle
+      dayCell.addEventListener('click', () => playArchivedPuzzle(dateKey));
+    } 
+    // Future dates
+    else {
+      dayCell.classList.add('future');
+    }
+    
+    daysContainer.appendChild(dayCell);
+  }
+}
+
+// Render list of recent puzzles
+function renderPuzzleList() {
+  const puzzleList = document.getElementById('puzzle-list');
+  puzzleList.innerHTML = '';
+  
+  // Get last 10 solved puzzles
+  const solvedDates = Object.keys(solvedPuzzles).sort().reverse().slice(0, 10);
+  
+  if (solvedDates.length === 0) {
+    puzzleList.innerHTML = '<p>No puzzles solved yet. Solve some daily puzzles to see them here!</p>';
+    return;
+  }
+  
+  solvedDates.forEach(dateKey => {
+    const puzzleItem = document.createElement('div');
+    puzzleItem.className = 'puzzle-item solved';
+    
+    const date = new Date(dateKey);
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateString = date.toLocaleDateString('en-US', options);
+    
+    puzzleItem.innerHTML = `
+      <div class="date">${dateString}</div>
+      <div class="status">Solved</div>
+    `;
+    
+    puzzleItem.addEventListener('click', () => playArchivedPuzzle(dateKey));
+    puzzleList.appendChild(puzzleItem);
+  });
+}
+
+// Navigation functions
+function prevMonth() {
+  currentMonth--;
+  if (currentMonth < 0) {
+    currentMonth = 11;
+    currentYear--;
+  }
+  renderCalendar();
+}
+
+function nextMonth() {
+  currentMonth++;
+  if (currentMonth > 11) {
+    currentMonth = 0;
+    currentYear++;
+  }
+  renderCalendar();
+}
+
+// Play an archived puzzle
+function playArchivedPuzzle(dateKey) {
+  const r = 10, c = 10;
+  const maxSize = Math.min(480, window.innerWidth - 48);
+  cellSize = Math.floor(maxSize / Math.max(r, c));
+  canvas.width = cellSize * c;
+  canvas.height = cellSize * r;
+  
+  puzzle = generateDailyPuzzle(r, c, dateKey);
+  puzzle.isDaily = true;
+  puzzle.isArchived = true; // Mark as archived puzzle
+  
+  userRects = [];
+  moveHistory = [];
+  solved = false;
+  
+  document.getElementById('play-info').textContent = `Daily ${r}×${c}`;
+  
+  const date = new Date(dateKey);
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const dateString = date.toLocaleDateString('en-US', options);
+  document.getElementById('daily-info').innerHTML = `Puzzle for <strong>${dateString}</strong>`;
+  
+  document.getElementById('daily-countdown').textContent = '';
+  clearInterval(countdownInterval);
+  
+  document.getElementById('solved-banner').classList.remove('show');
+  document.getElementById('home-screen').style.display = 'none';
+  document.getElementById('archive-screen').style.display = 'none';
+  document.getElementById('play-screen').style.display = 'flex';
+  
+  draw();
+}
+
+// Update the checkSolution function to save solved puzzles
+const originalCheckSolution = checkSolution;
+checkSolution = function(p, puzzleData) {
+  const result = originalCheckSolution(p, puzzleData);
+  
+  if (result && puzzleData.isDaily && puzzleData.dateKey) {
+    // Save solved puzzle to localStorage
+    solvedPuzzles[puzzleData.dateKey] = true;
+    localStorage.setItem('solvedPuzzles', JSON.stringify(solvedPuzzles));
+    
+    // Update UI if on archive screen
+    if (document.getElementById('archive-screen').style.display === 'flex') {
+      renderCalendar();
+      renderPuzzleList();
+    }
+  }
+  
+  return result;
+};
+
+// Initialize on load
+window.addEventListener('load', () => {
+  if (document.getElementById('play-screen').style.display !== 'none' && puzzle && puzzle.isDaily) {
+    startCountdown();
+  }
+});
 </script>
 </body>
 </html>
