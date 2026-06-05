@@ -6,119 +6,805 @@
 <title>Shikaku Unlimited</title>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <style>
-*, ::before, ::after{box-sizing: border-box;margin: 0;padding: 0}
-body{font-family: 'Segoe UI', system-ui, sans-serif;background: #f0f2f8;color: #1a1d2e;min-height: 100vh;display: flex;flex-direction: column;align-items: center;padding: 24px 16px}
-h1{font-size: 2.5rem;font-weight: 700;letter-spacing: -1px;margin-bottom: 4px}
-.subtitle{color: #6b7280;font-size: .95rem;margin-bottom: 24px}
-.screen{width: 100%;max-width: 520px}
-#home-screen{display: flex;flex-direction: column;align-items: center;width: 100%}
-.hero{text-align: center;margin-bottom: 32px;width: 100%}
-.badge{display: inline-flex;align-items: center;gap: 6px;background: #e8eaf8;color: #4f5fc4;border-radius: 999px;padding: 4px 14px;font-size: .8rem;font-weight: 600;margin-bottom: 16px}
-.desc{color: #6b7280;max-width: 360px;line-height: 1.6;margin: 0 auto 32px}
-.cards{display: flex;gap: 14px;width: 100%;margin-bottom: 32px;justify-content: center}
-.card{background: white;border: 1px solid #e5e7eb;border-radius: 14px;padding: 20px 14px;cursor: pointer;transition: all .2s;text-align: left;position: relative;overflow: hidden;flex: 1;min-width: 0;display: flex;flex-direction: column;align-items: center;text-align: center}
-.card:hover{transform: translateY(-3px);box-shadow: 0 8px 24px rgba(0, 0, 0, .1)}
-.card-icon{width: 44px;height: 44px;border-radius: 10px;display: flex;align-items: center;justify-content: center;font-size: 1.3rem;margin-bottom: 12px}
-.card h3{font-size: 1.05rem;font-weight: 600;margin-bottom: 2px}
-.card p{font-size: .8rem;color: #6b7280}
-.challenge .card-icon{background: linear-gradient(135deg, #a78bfa, #ec4899)}
-.daily .card-icon{background: linear-gradient(135deg, #f97316, #f59e0b)}
-.rules{text-align: center;width: 100%}
-.rules h2{font-size: 1rem;font-weight: 600;margin-bottom: 10px}
-.rules p{font-size: .85rem;color: #6b7280;line-height: 1.8}
-.video-container{margin: 20px 0;border-radius: 10px;overflow: hidden;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)}
-.video-container video{width: 100%;height: auto;aspect-ratio: 16/9}
-#play-screen{display: none;flex-direction: column;align-items: center}
-.play-header{display: flex;align-items: center;justify-content: space-between;width: 100%;max-width: 520px;margin-bottom: 20px}
-.btn-ghost{background: none;border: 1px solid #e5e7eb;border-radius: 8px;padding: 6px 14px;cursor: pointer;font-size: .85rem;display: flex;align-items: center;gap: 6px;color: #374151}
-.btn-ghost:hover{background: #f3f4f6}
-.play-title{text-align: center}
-.play-title h2{font-size: 1.4rem;font-weight: 700}
-.play-title span{font-size: .8rem;color: #6b7280}
-.spacer{width: 80px}
-#solved-banner{display: none;align-items: center;gap: 10px;background: #ecfdf5;border: 1px solid #a7f3d0;border-radius: 12px;padding: 10px 20px;margin-bottom: 16px;color: #065f46;font-weight: 600}
-#solved-banner.show{display: flex}
-canvas{display: block;border-radius: 10px;box-shadow: 0 4px 20px rgba(0, 0, 0, .12);cursor: crosshair;touch-action: none}
-.hint{font-size: .78rem;color: #9ca3af;margin-top: 8px}
-.controls{display: flex;flex-wrap: wrap;gap: 10px;justify-content: center;margin-top: 20px}
-.btn{border: none;border-radius: 8px;padding: 8px 18px;cursor: pointer;font-size: .85rem;font-weight: 500;display: inline-flex;align-items: center;gap: 6px;transition: opacity .15s}
-.btn:disabled{opacity: .4;cursor: not-allowed}
-.btn-outline{background: white;border: 1px solid #e5e7eb;color: #374151}
-.btn-outline:hover:not(:disabled){background: #f3f4f6}
-.btn-primary{background: #4f5fc4;color: white}
-.btn-primary:hover:not(:disabled){background: #3d4da8}
-.btn-secondary{background: #e5e7eb;color: #374151}
-.btn-secondary:hover:not(:disabled){background: #d1d5db}
-.stats{margin-top: 16px;font-size: .85rem;color: #6b7280;display: flex;gap: 20px}
-.stats strong{color: #1a1d2e}
-.toast{position: fixed;bottom: 24px;left: 50%;transform: translateX(-50%);background: #1a1d2e;color: white;padding: 10px 20px;border-radius: 10px;font-size: .9rem;opacity: 0;transition: opacity .3s;pointer-events: none;z-index: 999;white-space: nowrap}
-.toast.error{background: #dc2626}
-.toast.show{opacity: 1}
-.download-btn{margin-top: 20px;background: #4f5fc4;color: white;border: none;border-radius: 8px;padding: 10px 20px;font-size: 1rem;cursor: pointer;display: inline-flex;align-items: center;gap: 8px;transition: background 0.2s;width: 100%;justify-content: center}
-.download-btn:hover{background: #3d4da8}
-.daily-info{text-align: center;margin: 10px 0;font-size: 0.85rem;color: #6b7280}
-.daily-info strong{color: #f97316}
-.daily-countdown{text-align: center;margin: 5px 0 15px;font-size: 0.8rem;color: #6b7280}
-.daily-countdown strong{color: #f97316}
-.share-sheet{position: fixed;top: 0;left: 0;width: 100%;height: 100%;background: rgba(0, 0, 0, 0.5);display: none;justify-content: center;align-items: center;z-index: 1000}
-.share-content{background: white;border-radius: 12px;padding: 24px;width: 90%;max-width: 500px;max-height: 90vh;overflow-y: auto}
-.share-header{display: flex;justify-content: space-between;align-items: center;margin-bottom: 20px}
-.share-header h2{margin: 0;font-size: 1.5rem}
-.close-share{background: none;border: none;font-size: 1.5rem;cursor: pointer;color: #6b7280}
-.share-options{display: flex;flex-direction: column;gap: 16px}
-.share-option{margin-bottom: 16px}
-.share-option h3{margin-bottom: 8px;font-size: 1rem;color: #1a1d2e}
-.share-option p{font-size: .85rem;color: #6b7280;margin-bottom: 8px}
-.code-container{background: #f3f4f6;border-radius: 8px;padding: 12px;font-family: monospace;font-size: .8rem;overflow-x: auto;white-space: pre-wrap;word-break: break-all}
-.copy-btn{background: #4f5fc4;color: white;border: none;border-radius: 6px;padding: 8px 12px;font-size: .85rem;cursor: pointer;margin-top: 8px;width: 100%}
-.copy-btn:hover{background: #3d4da8}
-.copy-btn.copied{background: #10b981}
+:root {
+  /* Light theme colors */
+  --bg-color: #f0f2f8;
+  --text-color: #1a1d2e;
+  --subtitle-color: #6b7280;
+  --card-bg: white;
+  --card-border: #e5e7eb;
+  --btn-ghost-border: #e5e7eb;
+  --btn-ghost-hover: #f3f4f6;
+  --hint-color: #9ca3af;
+  --toast-bg: #1a1d2e;
+  --toast-text: white;
+  --toast-error: #dc2626;
+  --solved-banner-bg: #ecfdf5;
+  --solved-banner-border: #a7f3d0;
+  --solved-banner-text: #065f46;
+  --share-sheet-bg: rgba(0, 0, 0, 0.5);
+  --share-content-bg: white;
+  --share-header-text: #1a1d2e;
+  --share-option-text: #1a1d2e;
+  --code-container-bg: #f3f4f6;
+  --calendar-day-future: #9ca3af;
+  --calendar-day-past: #e8eaf8;
+  --calendar-day-past-text: #4f5fc4;
+  --calendar-day-today: #4f5fc4;
+  --calendar-day-today-text: white;
+  --puzzle-item-solved-border: #10b981;
+  --day-name-color: #6b7280;
+  --daily-info-color: #6b7280;
+  --daily-countdown-color: #6b7280;
+  --daily-info-strong: #f97316;
+  --daily-countdown-strong: #f97316;
+  --video-container-shadow: rgba(0, 0, 0, 0.1);
+  --canvas-shadow: rgba(0, 0, 0, 0.12);
+  --card-hover-shadow: rgba(0, 0, 0, 0.1);
+  --btn-disabled-opacity: 0.4;
+  --btn-hover-opacity: 0.15;
+  --blocked-cell-color: rgba(156, 163, 175, 0.5);
+  --grid-line-color: rgba(0, 0, 0, 0.1);
+  --clue-text-color: rgba(0, 0, 0, 0.85);
+  --drag-preview-valid: rgba(79, 95, 196, 0.18);
+  --drag-preview-valid-border: rgba(79, 95, 196, 0.6);
+  --drag-preview-invalid: rgba(239, 68, 68, 0.25);
+  --drag-preview-invalid-border: rgba(239, 68, 68, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark theme colors */
+    --bg-color: #121212;
+    --text-color: #e2e8f0;
+    --subtitle-color: #94a3b8;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --btn-ghost-border: #334155;
+    --btn-ghost-hover: #334155;
+    --hint-color: #64748b;
+    --toast-bg: #1e293b;
+    --toast-text: #e2e8f0;
+    --toast-error: #ef4444;
+    --solved-banner-bg: #064e3b;
+    --solved-banner-border: #047857;
+    --solved-banner-text: #6ee7b7;
+    --share-sheet-bg: rgba(0, 0, 0, 0.7);
+    --share-content-bg: #1e293b;
+    --share-header-text: #e2e8f0;
+    --share-option-text: #e2e8f0;
+    --code-container-bg: #334155;
+    --calendar-day-future: #475569;
+    --calendar-day-past: #334155;
+    --calendar-day-past-text: #818cf8;
+    --calendar-day-today: #4f46e5;
+    --calendar-day-today-text: white;
+    --puzzle-item-solved-border: #10b981;
+    --day-name-color: #94a3b8;
+    --daily-info-color: #94a3b8;
+    --daily-countdown-color: #94a3b8;
+    --daily-info-strong: #fb923c;
+    --daily-countdown-strong: #fb923c;
+    --video-container-shadow: rgba(0, 0, 0, 0.3);
+    --canvas-shadow: rgba(0, 0, 0, 0.3);
+    --card-hover-shadow: rgba(0, 0, 0, 0.3);
+    --btn-disabled-opacity: 0.5;
+    --btn-hover-opacity: 0.2;
+    --blocked-cell-color: rgba(100, 116, 139, 0.5);
+    --grid-line-color: rgba(255, 255, 255, 0.1);
+    --clue-text-color: rgba(255, 255, 255, 0.85);
+    --drag-preview-valid: rgba(99, 102, 241, 0.2);
+    --drag-preview-valid-border: rgba(99, 102, 241, 0.6);
+    --drag-preview-invalid: rgba(239, 68, 68, 0.25);
+    --drag-preview-invalid-border: rgba(239, 68, 68, 0.8);
+  }
+  
+  /* Invert the video for dark mode */
+  video {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--subtitle-color);
+  font-size: .95rem;
+  margin-bottom: 24px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 520px;
+}
+
+#home-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--calendar-day-past);
+  color: var(--calendar-day-past-text);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: .8rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.desc {
+  color: var(--subtitle-color);
+  max-width: 360px;
+  line-height: 1.6;
+  margin: 0 auto 32px;
+}
+
+.cards {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 32px;
+  justify-content: center;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px 14px;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--card-hover-shadow);
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.card p {
+  font-size: .8rem;
+  color: var(--subtitle-color);
+}
+
+.challenge .card-icon {
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+}
+
+.daily .card-icon {
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+}
+
+.rules {
+  text-align: center;
+  width: 100%;
+}
+
+.rules h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.rules p {
+  font-size: .85rem;
+  color: var(--subtitle-color);
+  line-height: 1.8;
+}
+
+.video-container {
+  margin: 20px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--video-container-shadow);
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+
+#play-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.play-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+.btn-ghost {
+  background: none;
+  border: 1px solid var(--btn-ghost-border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-color);
+}
+
+.btn-ghost:hover {
+  background: var(--btn-ghost-hover);
+}
+
+.play-title {
+  text-align: center;
+}
+
+.play-title h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.play-title span {
+  font-size: .8rem;
+  color: var(--subtitle-color);
+}
+
+.spacer {
+  width: 80px;
+}
+
+#solved-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: var(--solved-banner-bg);
+  border: 1px solid var(--solved-banner-border);
+  border-radius: 12px;
+  padding: 10px 20px;
+  margin-bottom: 16px;
+  color: var(--solved-banner-text);
+  font-weight: 600;
+}
+
+#solved-banner.show {
+  display: flex;
+}
+
+canvas {
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px var(--canvas-shadow);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.hint {
+  font-size: .78rem;
+  color: var(--hint-color);
+  margin-top: 8px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity .15s;
+}
+
+.btn:disabled {
+  opacity: var(--btn-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--btn-ghost-hover);
+}
+
+.btn-primary {
+  background: #4f5fc4;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #3d4da8;
+}
+
+.btn-secondary {
+  background: var(--card-border);
+  color: var(--text-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d1d5db;
+}
+
+.stats {
+  margin-top: 16px;
+  font-size: .85rem;
+  color: var(--subtitle-color);
+  display: flex;
+  gap: 20px;
+}
+
+.stats strong {
+  color: var(--text-color);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: .9rem;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  z-index: 999;
+  white-space: nowrap;
+}
+
+.toast.error {
+  background: var(--toast-error);
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.download-btn {
+  margin-top: 20px;
+  background: #4f5fc4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+  width: 100%;
+  justify-content: center;
+}
+
+.download-btn:hover {
+  background: #3d4da8;
+}
+
+.daily-info {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 0.85rem;
+  color: var(--daily-info-color);
+}
+
+.daily-info strong {
+  color: var(--daily-info-strong);
+}
+
+.daily-countdown {
+  text-align: center;
+  margin: 5px 0 15px;
+  font-size: 0.8rem;
+  color: var(--daily-countdown-color);
+}
+
+.daily-countdown strong {
+  color: var(--daily-countdown-strong);
+}
+
+.share-sheet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--share-sheet-bg);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.share-content {
+  background: var(--share-content-bg);
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.share-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.share-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--share-header-text);
+}
+
+.close-share {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--subtitle-color);
+}
+
+.share-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.share-option {
+  margin-bottom: 16px;
+}
+
+.share-option h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--share-option-text);
+}
+
+.share-option p {
+  font-size: .85rem;
+  color: var(--subtitle-color);
+  margin-bottom: 8px;
+}
+
+.code-container {
+  background: var(--code-container-bg);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: .8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.copy-btn {
+  background: #4f5fc4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: .85rem;
+  cursor: pointer;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.copy-btn:hover {
+  background: #3d4da8;
+}
+
+.copy-btn.copied {
+  background: #10b981;
+}
 
 /* Archive styles */
-#archive-screen{display: none;flex-direction: column;align-items: center;width: 100%}
-.archive-header{display: flex;align-items: center;justify-content: space-between;width: 100%;margin-bottom: 20px}
-.archive-title{font-size: 1.5rem;font-weight: 700;margin: 0}
-.month-nav{display: flex;align-items: center;gap: 10px}
-.nav-btn{background: none;border: 1px solid #e5e7eb;border-radius: 8px;padding: 6px 12px;cursor: pointer;font-size: .9rem}
-.nav-btn:hover{background: #f3f4f6}
-.month-display{font-weight: 600;font-size: 1.1rem}
-.calendar-grid{display: grid;grid-template-columns: repeat(7, 1fr);gap: 8px;width: 100%;margin-bottom: 20px}
-.calendar-header{display: contents}
-.calendar-header .day-name{font-size: .8rem;text-align: center;color: #6b7280;padding: 8px 0}
-.calendar-days{display: contents}
-.calendar-day{aspect-ratio: 1;display: flex;flex-direction: column;align-items: center;justify-content: center;background: white;border: 1px solid #e5e7eb;border-radius: 8px;font-size: .9rem;cursor: pointer;transition: all .2s}
-.calendar-day:hover{background: #f3f4f6}
-.calendar-day.past{background: #e8eaf8;color: #4f5fc4}
-.calendar-day.today{background: #4f5fc4;color: white}
-.calendar-day.future{color: #9ca3af;cursor: not-allowed}
-.calendar-day.solved{position: relative}
-.calendar-day.solved::after{content: "✓";position: absolute;top: 2px;right: 4px;font-size: .7rem;color: #10b981}
-.puzzle-list{width: 100%;margin-top: 20px}
-.puzzle-list h3{margin-bottom: 12px;font-size: 1.1rem}
-.puzzle-item{display: flex;justify-content: space-between;align-items: center;padding: 12px;background: white;border: 1px solid #e5e7eb;border-radius: 8px;margin-bottom: 8px;cursor: pointer;transition: all .2s}
-.puzzle-item:hover{background: #f3f4f6}
-.puzzle-item.solved{border-left: 4px solid #10b981}
-.puzzle-item .date{font-weight: 500}
-.puzzle-item .status{font-size: .8rem;color: #6b7280}
-.puzzle-item.solved .status{color: #10b981}
-
-@media (max-width: 480px){
-  h1{font-size: 2rem}
-  .cards{flex-direction: column;width: 100%;gap: 12px}
-  .card{width: 100%;flex: 0 0 auto;margin-left: 0;margin-right: 0}
-  .download-btn, .btn-outline{width: 100%}
-  body{padding: 24px 12px}
-  .screen{width: 100%;max-width: none;padding: 0 4px}
-  #home-screen{width: 100%;padding: 0 4px}
-  .hero{padding: 0 8px}
-  .cards{padding: 0 8px}
-  .rules{padding: 0 8px}
-  .calendar-grid{gap: 4px}
-  .calendar-day{font-size: .8rem}
+#archive-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
-@media (min-width: 481px){
-  .cards{flex-direction: row}
-  .screen{max-width: 520px}
+
+.archive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.archive-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: .9rem;
+  color: var(--text-color);
+  background: var(--card-bg);
+}
+
+.nav-btn:hover {
+  background: var(--btn-ghost-hover);
+}
+
+.month-display {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.calendar-header {
+  display: contents;
+}
+
+.calendar-header .day-name {
+  font-size: .8rem;
+  text-align: center;
+  color: var(--day-name-color);
+  padding: 8px 0;
+}
+
+.calendar-days {
+  display: contents;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--text-color);
+}
+
+.calendar-day:hover {
+  background: var(--btn-ghost-hover);
+}
+
+.calendar-day.past {
+  background: var(--calendar-day-past);
+  color: var(--calendar-day-past-text);
+}
+
+.calendar-day.today {
+  background: var(--calendar-day-today);
+  color: var(--calendar-day-today-text);
+}
+
+.calendar-day.future {
+  color: var(--calendar-day-future);
+  cursor: not-allowed;
+}
+
+.calendar-day.solved {
+  position: relative;
+}
+
+.calendar-day.solved::after {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: .7rem;
+  color: #10b981;
+}
+
+.puzzle-list {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.puzzle-list h3 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.puzzle-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--text-color);
+}
+
+.puzzle-item:hover {
+  background: var(--btn-ghost-hover);
+}
+
+.puzzle-item.solved {
+  border-left: 4px solid var(--puzzle-item-solved-border);
+}
+
+.puzzle-item .date {
+  font-weight: 500;
+}
+
+.puzzle-item .status {
+  font-size: .8rem;
+  color: var(--subtitle-color);
+}
+
+.puzzle-item.solved .status {
+  color: #10b981;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .cards {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  
+  .card {
+    width: 100%;
+    flex: 0 0 auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .download-btn, .btn-outline {
+    width: 100%;
+  }
+  
+  body {
+    padding: 24px 12px;
+  }
+  
+  .screen {
+    width: 100%;
+    max-width: none;
+    padding: 0 4px;
+  }
+  
+  #home-screen {
+    width: 100%;
+    padding: 0 4px;
+  }
+  
+  .hero {
+    padding: 0 8px;
+  }
+  
+  .cards {
+    padding: 0 8px;
+  }
+  
+  .rules {
+    padding: 0 8px;
+  }
+  
+  .calendar-grid {
+    gap: 4px;
+  }
+  
+  .calendar-day {
+    font-size: .8rem;
+  }
+}
+
+@media (min-width: 481px) {
+  .cards {
+    flex-direction: row;
+  }
+  
+  .screen {
+    max-width: 520px;
+  }
 }
 </style>
 </head>
@@ -253,8 +939,8 @@ canvas{display: block;border-radius: 10px;box-shadow: 0 4px 20px rgba(0, 0, 0, .
     <button class="btn btn-secondary" onclick="newPuzzle()">✦ New Puzzle</button>
   </div>
   <div class="stats">
-    <span>Rectangles:  <strong id="stat-rects">0</strong></span>
-    <span>Clues:  <strong id="stat-clues">0</strong></span>
+    <span>Rectangles: <strong id="stat-rects">0</strong></span>
+    <span>Clues: <strong id="stat-clues">0</strong></span>
   </div>
 </div>
 
@@ -276,7 +962,7 @@ const COLORS=[['rgba(147, 197, 23, .65)', '#3b82f6'], ['rgba(110, 231, 183, .65)
 let puzzle=null, userRects=[], moveHistory=[], solved=false, dragStart=null, dragEnd=null, cellSize=48;
 let dragThreshold=5, isDragging=false, countdownInterval=null;
 const canvas=document.getElementById('grid-canvas'), ctx=canvas.getContext('2d');
-function draw(){if(!puzzle)return;const{r, c, clues, blockedCells=[]}=puzzle;canvas.width=c*cellSize;canvas.height=r*cellSize;ctx.clearRect(0, 0, canvas.width, canvas.height);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(0, 0, canvas.width, canvas.height, 10);ctx.fill();if(blockedCells){ctx.fillStyle='rgba(156, 163, 175, 0.5)';blockedCells.forEach(cell=>{const x=cell.c*cellSize, y=cell.r*cellSize;ctx.fillRect(x, y, cellSize, cellSize)})}userRects.forEach(rect=>{const[fill, stroke]=COLORS[rect.color%COLORS.length];ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;const x=rect.c1*cellSize+2, y=rect.r1*cellSize+2, w=(rect.c2-rect.c1+1)*cellSize-4, h=(rect.r2-rect.r1+1)*cellSize-4;ctx.beginPath();ctx.roundRect(x, y, w, h, 4);ctx.fill();ctx.stroke()});if(dragStart&&dragEnd&&isDragging){const r1=Math.min(dragStart.r, dragEnd.r), c1=Math.min(dragStart.c, dragEnd.c), r2=Math.max(dragStart.r, dragEnd.r), c2=Math.max(dragStart.c, dragEnd.c);const newRect={r1, c1, r2, c2};const wouldOverlap=hasOverlap(newRect, userRects);let blockedOverlap=false;if(puzzle.blockedCells)for(const cell of puzzle.blockedCells)if(cell.r>=r1&&cell.r<=r2&&cell.c>=c1&&cell.c<=c2){blockedOverlap=true;break}if(wouldOverlap||blockedOverlap){ctx.fillStyle='rgba(239, 68, 68, .25)';ctx.strokeStyle='rgba(239, 68, 68, .8)'}else{ctx.fillStyle='rgba(79, 95, 196, .18)';ctx.strokeStyle='rgba(79, 95, 196, .6)'}ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(c1*cellSize+1, r1*cellSize+1, (c2-c1+1)*cellSize-2, (r2-r1+1)*cellSize-2, 4);ctx.fill();ctx.stroke()}ctx.strokeStyle='rgba(0, 0, 0, .1)';ctx.lineWidth=1;for(let i=0;i<=r;i++){ctx.beginPath();ctx.moveTo(0, i*cellSize);ctx.lineTo(c*cellSize, i*cellSize);ctx.stroke()}for(let i=0;i<=c;i++){ctx.beginPath();ctx.moveTo(i*cellSize, 0);ctx.lineTo(i*cellSize, r*cellSize);ctx.stroke()}const fs=Math.max(12, cellSize*.42);ctx.font=`bold ${fs}px 'Segoe UI', system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';Object.entries(clues).forEach(([k, v])=>{const[r, c]=k.split(', ').map(Number);ctx.fillStyle='rgba(0, 0, 0, .85)';ctx.fillText(v, c*cellSize+cellSize/2, r*cellSize+cellSize/2)});updateStats()}
+function draw(){if(!puzzle)return;const{r, c, clues, blockedCells=[]}=puzzle;canvas.width=c*cellSize;canvas.height=r*cellSize;ctx.clearRect(0, 0, canvas.width, canvas.height);ctx.fillStyle=window.getComputedStyle(document.body).getPropertyValue('--card-bg');ctx.beginPath();ctx.roundRect(0, 0, canvas.width, canvas.height, 10);ctx.fill();if(blockedCells){ctx.fillStyle='var(--blocked-cell-color)';blockedCells.forEach(cell=>{const x=cell.c*cellSize, y=cell.r*cellSize;ctx.fillRect(x, y, cellSize, cellSize)})}userRects.forEach(rect=>{const[fill, stroke]=COLORS[rect.color%COLORS.length];ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;const x=rect.c1*cellSize+2, y=rect.r1*cellSize+2, w=(rect.c2-rect.c1+1)*cellSize-4, h=(rect.r2-rect.r1+1)*cellSize-4;ctx.beginPath();ctx.roundRect(x, y, w, h, 4);ctx.fill();ctx.stroke()});if(dragStart&&dragEnd&&isDragging){const r1=Math.min(dragStart.r, dragEnd.r), c1=Math.min(dragStart.c, dragEnd.c), r2=Math.max(dragStart.r, dragEnd.r), c2=Math.max(dragStart.c, dragEnd.c);const newRect={r1, c1, r2, c2};const wouldOverlap=hasOverlap(newRect, userRects);let blockedOverlap=false;if(puzzle.blockedCells)for(const cell of puzzle.blockedCells)if(cell.r>=r1&&cell.r<=r2&&cell.c>=c1&&cell.c<=c2){blockedOverlap=true;break}if(wouldOverlap||blockedOverlap){ctx.fillStyle='var(--drag-preview-invalid)';ctx.strokeStyle='var(--drag-preview-invalid-border)'}else{ctx.fillStyle='var(--drag-preview-valid)';ctx.strokeStyle='var(--drag-preview-valid-border)'}ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(c1*cellSize+1, r1*cellSize+1, (c2-c1+1)*cellSize-2, (r2-r1+1)*cellSize-2, 4);ctx.fill();ctx.stroke()}ctx.strokeStyle='var(--grid-line-color)';ctx.lineWidth=1;for(let i=0;i<=r;i++){ctx.beginPath();ctx.moveTo(0, i*cellSize);ctx.lineTo(c*cellSize, i*cellSize);ctx.stroke()}for(let i=0;i<=c;i++){ctx.beginPath();ctx.moveTo(i*cellSize, 0);ctx.lineTo(i*cellSize, r*cellSize);ctx.stroke()}const fs=Math.max(12, cellSize*.42);ctx.font=`bold ${fs}px 'Segoe UI', system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='var(--clue-text-color)';Object.entries(clues).forEach(([k, v])=>{const[r, c]=k.split(', ').map(Number);ctx.fillText(v, c*cellSize+cellSize/2, r*cellSize+cellSize/2)});updateStats()}
 function updateStats(){document.getElementById('stat-rects').textContent=userRects.length;document.getElementById('stat-clues').textContent=puzzle?Object.keys(puzzle.clues).length: 0;document.getElementById('btn-undo').disabled=moveHistory.length===0||solved;const resetButton=document.querySelector('.btn-secondary');if(puzzle&&puzzle.isDaily){resetButton.style.display='none'}else{resetButton.style.display='inline-flex'}}
 function getCell(x, y){const rect=canvas.getBoundingClientRect();const c=Math.floor((x-rect.left)/cellSize);const r=Math.floor((y-rect.top)/cellSize);return r>=0&&r<puzzle.r&&c>=0&&c<puzzle.c?{r, c}: null}
 function isBlockedCell(r, c){if(!puzzle.blockedCells)return false;return puzzle.blockedCells.some(cell=>cell.r===r&&cell.c===c)}
@@ -298,12 +984,12 @@ function startGame(r, c, d){const maxSize=Math.min(480, window.innerWidth-48);ce
 function startDailyGame(){const r=10, c=10;const maxSize=Math.min(480, window.innerWidth-48);cellSize=Math.floor(maxSize/Math.max(r, c));canvas.width=cellSize*c;canvas.height=cellSize*r;const dateKey=getDailyPuzzleKey();puzzle=generateDailyPuzzle(r, c, dateKey);puzzle.isDaily=true;userRects=[];moveHistory=[];solved=false;document.getElementById('play-info').textContent=`Daily ${r}×${c}`;const pstDate=getPSTDate();const options={weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'};const dateString=pstDate.toLocaleDateString('en-US', options);document.getElementById('daily-info').innerHTML=`Puzzle for <strong>${dateString}</strong> (PST)`;startCountdown();document.getElementById('solved-banner').classList.remove('show');document.getElementById('home-screen').style.display='none';document.getElementById('play-screen').style.display='flex';document.getElementById('archive-screen').style.display='none';draw()}
 function getTimeUntilNextPSTMidnight(){const now=new Date();const pstOffset=-8*60;const utc=now.getTime()+(now.getTimezoneOffset()*60000);const pstTime=new Date(utc+(pstOffset*60000));const nextMidnight=new Date(pstTime);nextMidnight.setHours(24, 0, 0, 0);const diff=nextMidnight.getTime()-pstTime.getTime();const hours=Math.floor(diff/(1000*60*60));const minutes=Math.floor((diff%(1000*60*60))/(1000*60));const seconds=Math.floor((diff%(1000*60))/1000);return{hours, minutes, seconds, total: diff}}
 function startCountdown(){if(countdownInterval)clearInterval(countdownInterval);updateCountdown();countdownInterval=setInterval(updateCountdown, 1000)}
-function updateCountdown(){const{hours, minutes, seconds}=getTimeUntilNextPSTMidnight();const timeString=`${hours.toString().padStart(2, '0')}: ${minutes.toString().padStart(2, '0')}: ${seconds.toString().padStart(2, '0')}`;document.getElementById('daily-countdown').innerHTML=`Next puzzle in:  <strong>${timeString}</strong>`;if(hours===0&&minutes===0&&seconds===0){clearInterval(countdownInterval);startDailyGame()}}
+function updateCountdown(){const{hours, minutes, seconds}=getTimeUntilNextPSTMidnight();const timeString=`${hours.toString().padStart(2, '0')}: ${minutes.toString().padStart(2, '0')}: ${seconds.toString().padStart(2, '0')}`;document.getElementById('daily-countdown').innerHTML=`Next puzzle in: <strong>${timeString}</strong>`;if(hours===0&&minutes===0&&seconds===0){clearInterval(countdownInterval);startDailyGame()}}
 let toastTimer;function showToast(msg, isError){const t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(isError?' error': '')+' show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'), 2800)}
 function downloadGame(){const htmlContent=document.documentElement.outerHTML;const blob=new Blob([htmlContent], {type: 'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='shikaku-unlimited.html';document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);window.URL.revokeObjectURL(url)}, 100);showToast(' Download started!', false)}
 function openShareSheet(){const shareSheet=document.getElementById('share-sheet');const shareLink=document.getElementById('share-link');const embedCode=document.getElementById('embed-code');const currentUrl=window.location.href;shareLink.textContent="https://shikaku-unlimited.pages.dev";embedCode.textContent=`<iframe src="https://shikaku-unlimited.pages.dev" width="100%" height="600" frameborder="0"></iframe>`;shareSheet.style.display='flex'}
 function closeShareSheet(){document.getElementById('share-sheet').style.display='none'}
-function copyToClipboard(elementId, button){const element=document.getElementById(elementId);const text=element.textContent;navigator.clipboard.writeText(text).then(()=>{const originalText=button.textContent;button.textContent='Copied!';button.classList.add('copied');setTimeout(()=>{button.textContent=originalText;button.classList.remove('copied')}, 2000)}).catch(err=>{showToast('Failed to copy:  '+err, true)})}
+function copyToClipboard(elementId, button){const element=document.getElementById(elementId);const text=element.textContent;navigator.clipboard.writeText(text).then(()=>{const originalText=button.textContent;button.textContent='Copied!';button.classList.add('copied');setTimeout(()=>{button.textContent=originalText;button.classList.remove('copied')}, 2000)}).catch(err=>{showToast('Failed to copy: '+err, true)})}
 window.addEventListener('click', function(event){const shareSheet=document.getElementById('share-sheet');if(event.target===shareSheet){closeShareSheet()}});
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x, y, w, h, r){this.beginPath();this.moveTo(x+r, y);this.lineTo(x+w-r, y);this.quadraticCurveTo(x+w, y, x+w, y+r);this.lineTo(x+w, y+h-r);this.quadraticCurveTo(x+w, y+h, x+w-r, y+h);this.lineTo(x+r, y+h);this.quadraticCurveTo(x, y+h, x, y+h-r);this.lineTo(x, y+r);this.quadraticCurveTo(x, y, x+r, y);this.closePath()}}
 
@@ -323,7 +1009,7 @@ function openArchive() {
 
 // Render calendar for the current month
 function renderCalendar() {
-  const monthNames = ["January", "February", "March", "April", "May", "June",
+  const monthNames = ["January", "February", "March", "April", "May", "June", 
     "July", "August", "September", "October", "November", "December"];
   
   document.getElementById('month-display').textContent = `${monthNames[currentMonth]} ${currentYear}`;
